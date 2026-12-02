@@ -45,6 +45,22 @@ li::before{content:"";position:absolute;left:0;top:14px;width:30px;height:30px;b
 .tela{width:100%;height:100%;border-radius:68px;overflow:hidden;background:#fff}
 .status{position:relative;z-index:1;background:#fff;height:78px;display:flex;justify-content:space-between;align-items:center;padding:8px 60px 0;color:#111;font-size:26px;font-weight:700}
 .tela img{width:100%;display:block}
+/* Slide final (t:'cta'): texto em cima e dois celulares com telas reais saindo pela parte de baixo */
+.slide.cta{background:radial-gradient(circle at 20% 10%,#1FB457 0,rgba(22,163,74,0) 55%),var(--verde);justify-content:flex-start;padding-top:180px}
+.cta h2{font-size:92px;margin-bottom:22px}
+.cta h2 em{font-style:normal;color:var(--marinho)}
+.cta p{font-size:38px;margin-bottom:30px}
+.cta ul{display:flex;flex-wrap:wrap;gap:16px 18px;margin-bottom:34px}
+.cta li{font-size:32px;font-weight:700;margin:0;padding:12px 26px 12px 64px;background:rgba(255,255,255,.16);border-radius:40px}
+.cta li::before{content:"✓";top:12px;left:18px;width:36px;height:36px;background:#fff;color:var(--verde);font-size:24px;font-weight:900;text-align:center;line-height:36px}
+.cta .botao{background:var(--marinho);color:#fff;font-size:42px;padding:24px 52px;margin-top:0}
+.cta .rodape{display:none}
+.duplo .celular{position:absolute;margin:0;width:400px;height:866px;border-radius:60px;padding:13px}
+.duplo .celular::after{top:24px;width:100px;height:28px;margin-left:-50px}
+.duplo .tela{border-radius:48px}
+.duplo .status{height:54px;padding:6px 40px 0;font-size:18px}
+.duplo .c1{left:110px;top:830px;transform:rotate(-7deg)}
+.duplo .c2{left:560px;top:760px;transform:rotate(6deg)}
 </style>
 <body><div id="app"></div>
 <script src="decks.js"></script>
@@ -52,7 +68,9 @@ li::before{content:"";position:absolute;left:0;top:14px;width:30px;height:30px;b
 const LOGO='../simbolo-fundo-escuro.svg';
 const [,deck,idx]=((location.hash.slice(1)||'').match(/^(.*?)(?:-(\d+))?$/));
 function slide(s,i,n){
- const cls=['slide']; if(s.t==='claro')cls.push('claro'); if(s.t==='verde')cls.push('verde'); if(s.img)cls.push('com-imagem');
+ const cls=['slide']; if(s.t==='claro')cls.push('claro'); if(s.t==='verde')cls.push('verde'); if(s.t==='cta')cls.push('cta','duplo'); if(s.img)cls.push('com-imagem');
+ const fone=(arq,c)=>`<div class="celular ${c}"><div class="tela"><div class="status"><span>9:41</span><span>●●● 5G ▮</span></div><img src="telas/${arq}" alt=""></div></div>`;
+ const dupla=s.imgs?s.imgs.map((a,k)=>fone(a,'c'+(k+1))).join(''):'';
  // img: arquivo em telas/ (print do app, 1170 px de largura); foco: quantos px subir a tela para mostrar um trecho mais abaixo
  const celular=s.img?`<div class="celular"><div class="tela"><div class="status"><span>9:41</span><span>●●● 5G ▮</span></div><img src="telas/${s.img}" style="margin-top:-${s.foco||0}px" alt=""></div></div>`:'';
  const list=s.list?`<ul class="${s.passo?'passo':''}">${s.list.map(x=>`<li>${x}</li>`).join('')}</ul>`:'';
@@ -61,7 +79,7 @@ function slide(s,i,n){
  ${s.tag?`<span class="tag">${s.tag}</span>`:''}
  ${s.t==='capa'?`<h1>${s.h}</h1>`:`<h2>${s.h}</h2>`}
  ${s.p?`<p>${s.p}</p>`:''}${list}${s.n?`<p class="nota">${s.n}</p>`:''}
- ${s.b?`<div class="botao">${s.b}</div>`:''}${celular}
+ ${s.b?`<div class="botao">${s.b}</div>`:''}${celular}${dupla}
  <div class="rodape"><span>@gestortaticooficial</span>${i<n-1?'<span>Arraste →</span>':''}</div></section>`;}
 let html='';
 for(const [k,v] of Object.entries(decks)){ if(deck&&k!==deck)continue;

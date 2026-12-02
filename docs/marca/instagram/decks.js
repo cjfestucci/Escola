@@ -1,6 +1,7 @@
 // Textos dos carrosséis. Cada chave é um carrossel (ou post único); o nome vira o prefixo dos PNGs em png/.
 // Slide: {t:'capa'|'claro'|'verde', tag, h, p, list, passo, n, b, img, foco}. img = print em telas/ (celular na parte de baixo). <em> destaca em verde. Veja carrosseis.html.
-const CTA={t:'verde',h:'Teste por <em>7 dias grátis</em>',p:'Gestor Tático: gestão para escolinhas e clubes de base.',b:'Link na bio'};
+// CTA final de todo carrossel (desde 30/11/2026 com dois celulares; antes, slide verde só com texto).
+const CTA={t:'cta',h:'Teste grátis<br>por <em>7 dias</em>',p:'Gestão para escolinhas e clubes de base.',list:['Sem cartão de crédito','Sem instalar nada','No celular e no computador'],b:'Link na bio',imgs:['chamada-celular.png','matricula-lista.png']};
 const decks={
 apresentacao:[
 {t:'capa',tag:'Novo por aqui',h:'Gestão para escolinhas e <em>clubes de base</em>',p:'Atletas, chamada, jogos, mensalidades com Pix e Portal da Família. Tudo num sistema só.'}
@@ -116,4 +117,21 @@ CTA],
 CTA],
 '20261204-primeiros-passos':[
 {t:'capa',tag:'Dica rápida',h:'Primeiro dia de teste: <em>por onde começar</em>',list:['Nome, logo e contatos do clube','Convide a equipe e crie as categorias','Cadastre os atletas e faça a chamada'],passo:true,img:'configuracao-geral.png'}
+],
+'20261207-divulgar':[
+{t:'capa',tag:'Convocação',h:'A convocação saiu. <em>Os pais já sabem?</em>',p:'Um clique e cada família recebe por e-mail a situação do próprio filho.'},
+{h:'Lista no grupo, <em>nome de todo mundo</em>',p:'A foto da convocação vai para o grupo de WhatsApp: todos veem a lista inteira, e quem não está no grupo fica sem saber.'},
+{t:'claro',h:'Monte a convocação <em>no sistema</em>',list:['Abra o jogo agendado','Marque os atletas convocados','Salve: o portal da família já mostra'],passo:true},
+{h:'Um botão: <em>Divulgar convocação</em>',p:'O e-mail vai para os responsáveis dos atletas da categoria e de quem foi chamado de outra categoria.',n:'Você escolhe a hora de avisar. Nada sai sozinho a cada mudança.'},
+{t:'claro',h:'Cada família vê <em>só o próprio filho</em>',p:'O e-mail diz se o filho foi convocado ou não. Nunca traz o nome dos outros atletas.',n:'Responsável com dois filhos na lista recebe uma mensagem só.'},
+{h:'Mudou a lista? <em>O sistema lembra</em>',p:'A tela mostra quando a convocação foi divulgada e avisa se a lista mudou depois, para você divulgar de novo.'},
+CTA],
+'20261209-seguranca':[
+{t:'capa',tag:'Segurança da conta',h:'Senha <em>e mais uma etapa</em> para entrar',p:'Verificação em duas etapas para a equipe do clube, para quem quiser ligar.'},
+{h:'Senha repetida é <em>porta aberta</em>',p:'A mesma senha no e-mail, no banco e no sistema do clube. Se ela vazar num site qualquer, abre todos.'},
+{t:'claro',h:'Duas etapas, <em>você escolhe como</em>',list:['Código num app autenticador do celular','Ou código enviado para o seu e-mail'],n:'Liga em Minha conta. Não é obrigatório.'},
+{h:'Perdeu o celular? <em>Tem saída</em>',p:'Ao ligar, você recebe códigos de recuperação de uso único. E a coordenação pode desligar as duas etapas da sua conta.'},
+{t:'claro',h:'Aparelho de confiança <em>por 30 dias</em>',p:'No seu celular, marque "lembrar este aparelho" e o código não é pedido de novo por 30 dias.',n:'Trocou a senha? Os aparelhos lembrados são esquecidos.'},
+{h:'Login esquecido aberto? <em>Encerre as sessões</em>',p:'A coordenação derruba os logins abertos de uma conta sem mexer na senha. Conta desativada sai na hora.',img:'usuarios.png'},
+CTA
 ]};
