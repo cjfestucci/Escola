@@ -1,4 +1,4 @@
-# Instagram @gestortaticooficial: calendário (23/10 a 04/12/2026)
+# Instagram @gestortaticooficial: calendário (23/10 a 11/12/2026)
 
 Ritmo: **3 posts por semana (seg, qua, sex)** + stories quando der. Melhor horário para começar: 12h ou 19h (testar e ajustar pelas estatísticas da conta profissional).
 
@@ -29,6 +29,9 @@ Desde 25/11/2026 os slides que mostram um recurso levam um print real do app num
 | ~~Seg 30/11~~ | **Carrossel** | Cada um da equipe vê o que precisa (perfis de acesso): **publicado** (rascunho em `semanas/2026-11-30/rascunhos.md`, arte `png/20261130-perfis-*.png`, com prints e o slide final novo com dois celulares) |
 | ~~Qua 02/12~~ | **Carrossel** | Fale com o clube, no Portal da Família: **publicado** (arte `png/20261202-contato-*.png`) |
 | ~~Sex 04/12~~ | Post único | Primeiro dia de teste: por onde começar: **publicado** (arte `png/20261204-primeiros-passos-1.png`, com print da configuração geral) |
+| Seg 07/12 | **Carrossel** | A convocação saiu. Os pais já sabem? (Divulgar convocação por e-mail; rascunho em `semanas/2026-12-07/rascunhos.md`, arte `png/20261207-divulgar-*.png`) |
+| Qua 09/12 | **Carrossel** | Senha e mais uma etapa para entrar (verificação em duas etapas; arte `png/20261209-seguranca-*.png`) |
+| Sex 11/12 | Post único | Pergunta ao público: qual a maior dor da escolinha (arte `png/20261127-pergunta-1.png`, a que ficou sem data em 27/11) + enquete nos stories |
 
 ## Sex 23/10: apresentação (publicado)
 

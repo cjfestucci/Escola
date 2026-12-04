@@ -79,6 +79,13 @@ Obs.: a semana de 30/11 já tinha rascunhos e artes prontos (`semanas/2026-11-30
 
 ---
 
+## Revisão de 04/12/2026 (Claude, a pedido do Cleber)
+
+- **Textos conferidos** contra o `CLAUDE.md`: nenhuma afirmação além do que o sistema faz. Mantidos.
+- **Divulgar convocação testado no navegador** (ambiente local, clube Demonstração FC, e-mails desviados para o endereço de QA): o botão pede confirmação, envia para os 12 responsáveis da turma (~20 s, com "Enviando…" na tela), mostra "Divulgada por e-mail em…" e, ao mudar a lista depois, avisa "A convocação mudou depois do aviso: divulgue de novo". O Portal da Família mostra "✅ Convocado" no próximo jogo. Sem erros no log da API.
+- **Prints novos** (`telas/`): `portal-jogos` (capa), `convocacao-lista` (slide 3), `convocacao-divulgar` (slide 4), `convocacao-alterada` (slide 6) e `minha-conta` (segurança, slide 3).
+- **Artes regeradas** com os prints e o slide final novo (dois celulares). Pendências 1, 2 e 3 abaixo resolvidas; a 4 (não repostar o slide de "titular" do carrossel antigo) continua valendo.
+
 ## Pendências para o Cleber confirmar
 1. **Divulgar convocação (seg)**: o `CLAUDE.md` diz que o recurso foi testado em testes automáticos mas **"não testado no navegador"**. Antes de postar, vale divulgar uma convocação no clube Demonstração (com o modo seguro do SMTP ou e-mails `.test`) para ver o e-mail chegando.
 2. **Prints que faltam** (o carrossel de segunda saiu só com texto): aba "Convocação e súmula" de um jogo agendado com o botão **📣 Divulgar convocação** e o "Divulgada em…" (slides 3 e 4), e o e-mail que a família recebe (slide 5). Se tirar os prints do Demonstração FC, é só pôr em `telas/` e acrescentar `img:` nesses slides em `decks.js` (encurtar o texto se precisar) e rodar `bash exportar.sh 20261207-divulgar`.
