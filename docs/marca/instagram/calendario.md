@@ -1,4 +1,4 @@
-# Instagram @gestortaticooficial: calendário (23/10 a 27/11/2026)
+# Instagram @gestortaticooficial: calendário (23/10 a 04/12/2026)
 
 Ritmo: **3 posts por semana (seg, qua, sex)** + stories quando der. Melhor horário para começar: 12h ou 19h (testar e ajustar pelas estatísticas da conta profissional).
 
@@ -26,6 +26,9 @@ Desde 25/11/2026 os slides que mostram um recurso levam um print real do app num
 | ~~Qua 25/11~~ | **Carrossel** | Matrícula completa do atleta: **publicado** (arte `png/20261125-matricula-*.png`, a primeira com prints reais do app num celular) |
 | ~~Qui 26/11~~ | Post único | Estoque, com pergunta nos comentários: **publicado** (arte `png/20261120-estoque-1.png`, com print do app), remarcado da sex 20/11 |
 | ~~Sex 27/11~~ | Post único | A escolinha na palma da mão: **publicado**; gestão pelo celular, com print real da Chamada (arte `png/20261127-celular-1.png`, modelo `post-celular.html`). Substituiu a pergunta ao público, que ficou sem data (`png/20261127-pergunta-1.png`). **+ story "Sem Black Friday": publicado** com o cupom BEMVINDO25 (`png/20261127-story-black-friday.png`, modelo `story-black-friday.html`) |
+| ~~Seg 30/11~~ | **Carrossel** | Cada um da equipe vê o que precisa (perfis de acesso): **publicado** (rascunho em `semanas/2026-11-30/rascunhos.md`, arte `png/20261130-perfis-*.png`, com prints e o slide final novo com dois celulares) |
+| ~~Qua 02/12~~ | **Carrossel** | Fale com o clube, no Portal da Família: **publicado** (arte `png/20261202-contato-*.png`) |
+| ~~Sex 04/12~~ | Post único | Primeiro dia de teste: por onde começar: **publicado** (arte `png/20261204-primeiros-passos-1.png`, com print da configuração geral) |
 
 ## Sex 23/10: apresentação (publicado)
 
