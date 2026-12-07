@@ -4,7 +4,64 @@ Mensagens para o primeiro contato com escolinhas de futebol e clubes de base (Wh
 
 ---
 
-## 1. Primeiro contato
+## 0. Modelo novo: abrir com uma pergunta (desde 07/12/2026, preferir a este a seção 1)
+
+Por que mudou: de 17/11 a 27/11 foram 20 clubes abordados com a apresentação do produto (seção 1) e nenhuma resposta. Mensagem que começa apresentando um sistema parece propaganda. Este modelo **começa com uma pergunta sobre a rotina do clube** e só apresenta o sistema se a pessoa responder.
+
+**Regras do modelo**
+- A primeira mensagem **não cita o Gestor Tático, preço nem teste grátis**. Só a pergunta.
+- **Uma pergunta só**, fácil de responder em uma linha.
+- **Escute antes de oferecer**: a resposta diz qual dor mostrar.
+- Prefira **WhatsApp** (e, se der, **áudio**). Instagram continua com o limite de 3 ou 4 por dia.
+- Mantém a regra: um retorno só, 3 a 5 dias depois, e não citar uma escola para outra.
+
+### 0.1 Primeira mensagem (escolha a pergunta pelo perfil do clube)
+
+**Mensalidade** (padrão; escolinha que cobra mensalidade)
+> Oi, [nome]! Tudo bem? Sou o Cleber, de Ribeirão Preto. Uma pergunta rápida: como vocês controlam hoje quem já pagou a mensalidade? Planilha, caderno, algum sistema? Estou conversando com escolinhas da região sobre isso.
+
+**Comunicação com os pais** (clube com jogos e campeonatos)
+> Oi, [nome]! Tudo bem? Sou o Cleber, de Ribeirão Preto. Pergunta rápida: quando sai a convocação de um jogo, como os pais ficam sabendo? Pelo grupo do WhatsApp? Estou conversando com escolinhas da região sobre isso.
+
+**Chamada e frequência** (projeto social/ONG, base sem mensalidade)
+> Oi, [nome]! Tudo bem? Sou o Cleber, de Ribeirão Preto. Pergunta rápida: como vocês registram a presença dos atletas nos treinos hoje? No papel, numa planilha? Estou conversando com projetos de base da região sobre isso.
+
+### 0.2 Se responder: comentar a dor e só então oferecer
+
+> Entendi! [repetir em poucas palavras o que a pessoa contou, ex.: "conferir o Pix de um por um no fim do mês dá trabalho mesmo"].
+>
+> Eu criei um sistema justamente para isso, o Gestor Tático. [Uma frase só sobre a dor dela: ver "o que mostrar" abaixo.]
+>
+> Posso te mostrar em 10 minutos, aí ou por vídeo? Se fizer sentido, estou com vaga num piloto: 3 meses grátis e eu mesmo deixo tudo configurado.
+
+**O que mostrar, conforme a dor**
+- *Mensalidade*: "o mês inteiro é gerado de uma vez, cada família recebe o Pix com QR Code e a lista separa quem pagou, quem está a vencer e quem atrasou."
+- *Pais / convocação*: "você monta a convocação e, com um toque, cada família recebe por e-mail se o filho foi convocado, sem expor a lista inteira. E os pais acompanham tudo num portal."
+- *Chamada*: "a chamada sai no celular em menos de 1 minuto e a frequência de cada atleta já fica calculada, com aviso de quem faltou 3 vezes seguidas."
+
+Não prometer: baixa automática do Pix, suporte por WhatsApp, tabela de classificação, aula experimental, avaliação/seletiva, reserva de quadra.
+
+### 0.3 Se responder "já usamos um sistema"
+
+> Ah, legal! E o que mais incomoda nele hoje, ou o que você queria que ele fizesse e não faz?
+
+(Se a resposta bater com algo que o Gestor Tático faz, seguir o 0.2. Se o sistema vem da rede/franquia e é obrigatório, agradecer e marcar "Sem interesse".)
+
+### 0.4 Retorno (3 a 5 dias depois, uma vez só)
+
+> Oi, [nome]! Voltando à minha pergunta: como fica o controle [das mensalidades / da presença / do aviso aos pais] aí? Se preferir, me manda um áudio, é mais rápido 😊
+
+### 0.5 Roteiro de áudio no WhatsApp (até 30 segundos)
+
+Falar devagar, tom de conversa, sem ler:
+
+> "Oi, [nome], tudo bem? Aqui é o Cleber, sou de Ribeirão. Vi o trabalho de vocês com a [escolinha] e queria te fazer uma pergunta rápida: como vocês controlam hoje a [mensalidade / presença / convocação]? Pergunto porque estou conversando com escolinhas da região sobre isso. Se puder me contar, agradeço demais. Abraço!"
+
+Mandar o áudio **depois** de uma linha de texto ("Oi, [nome]! Te mandei um áudio rapidinho 👇"), para não pegar a pessoa de surpresa.
+
+---
+
+## 1. Primeiro contato (modelo antigo, de 17/11/2026)
 
 ### Para quem você conhece ou foi indicado
 
