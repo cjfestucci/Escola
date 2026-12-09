@@ -127,11 +127,11 @@ CTA],
 {h:'Mudou a lista? <em>O sistema lembra</em>',p:'A tela mostra quando a convocação foi divulgada e avisa se a lista mudou depois, para você divulgar de novo.',img:'convocacao-alterada.png',foco:480},
 CTA],
 '20261209-seguranca':[
-{t:'capa',tag:'Segurança da conta',h:'Senha <em>e mais uma etapa</em> para entrar',p:'Verificação em duas etapas para a equipe do clube, para quem quiser ligar.'},
+{t:'capa',tag:'Segurança da conta',h:'Senha <em>e mais uma etapa</em> para entrar',p:'Verificação em duas etapas para a equipe do clube, para quem quiser ligar.',img:'login-codigo.png',foco:165},
 {h:'Senha repetida é <em>porta aberta</em>',p:'A mesma senha no e-mail, no banco e no sistema do clube. Se ela vazar num site qualquer, abre todos.'},
 {t:'claro',h:'Duas etapas, <em>você escolhe como</em>',list:['Código num app autenticador do celular','Ou código enviado para o seu e-mail'],n:'Liga em Minha conta. Não é obrigatório.',img:'minha-conta.png'},
 {h:'Perdeu o celular? <em>Tem saída</em>',p:'Ao ligar, você recebe códigos de recuperação de uso único. E a coordenação pode desligar as duas etapas da sua conta.'},
-{t:'claro',h:'Aparelho de confiança <em>por 30 dias</em>',p:'No seu celular, marque "lembrar este aparelho" e o código não é pedido de novo por 30 dias.',n:'Trocou a senha? Os aparelhos lembrados são esquecidos.'},
+{t:'claro',h:'Aparelho de confiança <em>por 30 dias</em>',p:'No seu celular, marque "lembrar este aparelho" e o código não é pedido de novo por 30 dias.',n:'Trocou a senha? Os aparelhos lembrados são esquecidos.',img:'login-codigo.png',foco:400},
 {h:'Login esquecido aberto? <em>Encerre as sessões</em>',p:'A coordenação derruba os logins abertos de uma conta sem mexer na senha. Conta desativada sai na hora.',img:'usuarios.png'},
 CTA
 ]};
