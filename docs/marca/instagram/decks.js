@@ -94,8 +94,8 @@ CTA],
 {h:'Bolsa e desconto com <em>motivo anotado</em>',p:'O desconto fica no atleta, em percentual, junto do motivo. A mensalidade do mês já sai com ele aplicado.',img:'matricula-dados.png',foco:330},
 {t:'claro',h:'Atleta saiu? <em>Desative</em>, não apague',p:'O cadastro fica guardado e pode ser reativado. Cada alteração entra no histórico, com quem mexeu e o que mudou.',img:'matricula-historico.png'},
 CTA],
-'20261127-pergunta':[
-{t:'capa',tag:'Pergunta do dia',h:'Qual é a maior <em>dor</em> da sua escolinha hoje?',p:'Mensalidade, chamada, comunicação com os pais ou controle do material? Conta nos comentários.'}
+'20261211-pergunta':[
+{t:'capa',tag:'Pergunta do dia',h:'Qual é a maior <em>dor</em> da sua escolinha hoje?',p:'Mensalidade, chamada, comunicação com os pais ou controle do material? Conta nos comentários.',imgs:['chamada-celular.png','estoque-produtos.png']}
 ],
 '20261130-perfis':[
 {t:'capa',tag:'Equipe e acessos',h:'Cada um da equipe vê <em>o que precisa</em>',p:'Coordenação, treinador, financeiro e secretaria com acessos diferentes.'},
@@ -134,4 +134,25 @@ CTA],
 {t:'claro',h:'Aparelho de confiança <em>por 30 dias</em>',p:'No seu celular, marque "lembrar este aparelho" e o código não é pedido de novo por 30 dias.',n:'Trocou a senha? Os aparelhos lembrados são esquecidos.',img:'login-codigo.png',foco:400},
 {h:'Login esquecido aberto? <em>Encerre as sessões</em>',p:'A coordenação derruba os logins abertos de uma conta sem mexer na senha. Conta desativada sai na hora.',img:'usuarios.png'},
 CTA
+],
+'20261214-temporada':[
+{t:'capa',tag:'Virada de temporada',h:'Feche 2026 e deixe <em>2027 pronto</em>',p:'Um checklist de dezembro para a escolinha, sem planilha.',img:'matricula-lista.png'},
+{h:'Janeiro chega e <em>tudo aparece junto</em>',p:'Atleta que saiu ainda na lista, valor antigo na categoria, atestado vencendo nas férias. Na volta, vira uma fila de pendências.'},
+{t:'claro',h:'1. Quem saiu? <em>Desative</em>',p:'O atleta sai da lista de ativos e da geração de mensalidades. O cadastro e o histórico ficam guardados.',img:'matricula-historico.png'},
+{h:'2. Categorias e <em>valores de 2027</em>',p:'Crie as categorias novas e atualize o valor da mensalidade em cada uma. Categoria sem valor fica fora da geração do mês.',n:'Atleta que sobe de categoria? Troque na matrícula dele.',img:'turma-valor.png',foco:470},
+{t:'claro',h:'3. Atestados que <em>vencem nas férias</em>',p:'Na lista de atletas, filtre os atestados vencidos ou que vencem em 30 dias e avise as famílias antes da volta.',img:'matricula-atestado.png',foco:120},
+{h:'4. Matrículas <em>sem aceite</em>',p:'O filtro "Aguardando aceite" mostra quem ainda não confirmou. Dá para reenviar o e-mail ao responsável.',img:'matricula-aguardando.png'},
+{t:'claro',h:'5. Janeiro <em>com prévia</em>',p:'Escolha o mês, confira quem recebe cobrança, quem é isento e quem já tem, e gere tudo de uma vez.',n:'Gerar de novo não duplica a mensalidade de ninguém.',img:'mensalidades-previa.png',foco:380},
+CTA],
+'20261216-identidade':[
+{t:'capa',tag:'Identidade do clube',h:'O sistema com <em>a cara do seu clube</em>',p:'Nome, logo e cor do clube para a equipe e para as famílias.',img:'configuracao-geral.png'},
+{h:'Sistema genérico, <em>clube sem rosto</em>',p:'O pai entra no portal e não reconhece o clube. A equipe trabalha numa tela que podia ser de qualquer lugar.'},
+{t:'claro',h:'O nome do clube <em>em todo lugar</em>',p:'No topo do menu, nos e-mails e no termo de matrícula que a família aceita.',img:'configuracao-geral.png',foco:180},
+{h:'Sua <em>logo</em> no menu',p:'Ao lado do nome do clube, para a equipe e no Portal da Família. PNG, JPEG ou WEBP, até 2 MB.',img:'configuracao-geral.png',foco:420},
+{t:'claro',h:'A <em>cor</em> do clube nos botões e no menu',p:'Escolha uma das cores sugeridas ou digite a do clube. A prévia aparece antes de salvar.',n:'Cor clara demais é recusada: o texto branco precisa continuar legível.'},
+{h:'Fuso certo, <em>dia certo</em>',p:'O fuso define quando o dia vira: o "hoje" da chamada e quando a mensalidade passa a contar como atrasada.'},
+{t:'claro',h:'Mudou? <em>Fica no histórico</em>',p:'Nome, logo e fuso ficam com o administrador do clube; a cor, também com a coordenação. Cada mudança é registrada com quem fez.'},
+CTA],
+'20261218-ajuda':[
+{t:'capa',tag:'Dica rápida',h:'Dúvida no sistema? <em>O guia está lá dentro</em>',list:['Menu Ajuda, Guias de uso','Busque pela tarefa: Pix, chamada, jogos…','Não achou? Fale conosco pelo próprio sistema'],passo:true}
 ]};

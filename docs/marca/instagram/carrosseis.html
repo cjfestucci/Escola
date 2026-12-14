@@ -61,6 +61,8 @@ li::before{content:"";position:absolute;left:0;top:14px;width:30px;height:30px;b
 .duplo .status{height:54px;padding:6px 40px 0;font-size:18px}
 .duplo .c1{left:110px;top:830px;transform:rotate(-7deg)}
 .duplo .c2{left:560px;top:760px;transform:rotate(6deg)}
+.com-imagem.duplo .c1{top:710px}
+.com-imagem.duplo .c2{top:640px}
 </style>
 <body><div id="app"></div>
 <script src="decks.js"></script>
@@ -68,7 +70,7 @@ li::before{content:"";position:absolute;left:0;top:14px;width:30px;height:30px;b
 const LOGO='../simbolo-fundo-escuro.svg';
 const [,deck,idx]=((location.hash.slice(1)||'').match(/^(.*?)(?:-(\d+))?$/));
 function slide(s,i,n){
- const cls=['slide']; if(s.t==='claro')cls.push('claro'); if(s.t==='verde')cls.push('verde'); if(s.t==='cta')cls.push('cta','duplo'); if(s.img)cls.push('com-imagem');
+ const cls=['slide']; if(s.t==='claro')cls.push('claro'); if(s.t==='verde')cls.push('verde'); if(s.t==='cta')cls.push('cta','duplo'); if(s.img)cls.push('com-imagem'); if(s.imgs&&s.t!=='cta')cls.push('com-imagem','duplo');
  const fone=(arq,c)=>`<div class="celular ${c}"><div class="tela"><div class="status"><span>9:41</span><span>●●● 5G ▮</span></div><img src="telas/${arq}" alt=""></div></div>`;
  const dupla=s.imgs?s.imgs.map((a,k)=>fone(a,'c'+(k+1))).join(''):'';
  // img: arquivo em telas/ (print do app, 1170 px de largura); foco: quantos px subir a tela para mostrar um trecho mais abaixo

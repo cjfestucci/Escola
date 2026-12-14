@@ -62,7 +62,7 @@ Obs.: a semana de 30/11 já tinha rascunhos e artes prontos (`semanas/2026-11-30
 ## Sex 11/12: post único "Qual é a maior dor da sua escolinha hoje?" (formato leve)
 
 - **Formato:** post único + enquete nos stories
-- **Arquivo:** `png/20261127-pergunta-1.png` (**já existe**, ficou sem data quando o post do celular entrou no lugar em 27/11; nenhuma arte nova)
+- **Arquivo:** `png/20261211-pergunta-1.png` (refeita em 11/12 com dois celulares: chamada e estoque; a arte antiga, só com texto, era `png/20261127-pergunta-1.png`)
 - **Horário sugerido:** 19h
 
 **Legenda:**
