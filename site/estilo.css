@@ -329,3 +329,35 @@ p { margin: 0 0 1em; }
 .guia-site h3 { margin: 0 0 6px; font-size: 1.05rem; }
 .guia-site p { margin: 0; color: var(--texto-suave); font-size: .93rem; }
 @media (max-width: 860px) { .guias-site { grid-template-columns: 1fr; } }
+
+/* Telas reais do app num celular, ao lado do texto (páginas de conteúdo) — desde 14/12/2026 */
+.artigo .nota-telas { font-size: .88rem; color: var(--texto-suave); margin: -2px 0 4px; }
+.recurso-artigo { display: grid; grid-template-columns: 1fr 220px; gap: 32px; align-items: center; margin: 28px 0; }
+.recurso-artigo--inverso { grid-template-columns: 220px 1fr; }
+.recurso-artigo--inverso .celular-site { order: -1; }
+.recurso-artigo h3 { margin-top: 0; }
+.recurso-artigo p:last-child { margin-bottom: 0; }
+.celular-site { margin: 0; width: 220px; justify-self: center; }
+.celular-site .moldura { position: relative; background: #0b0f12; border-radius: 34px; padding: 8px; box-shadow: 0 18px 40px rgba(14, 42, 58, .25), 0 0 0 2px #2b3a44 inset; }
+.celular-site .moldura::after { content: ""; position: absolute; top: 14px; left: 50%; width: 62px; height: 16px; margin-left: -31px; border-radius: 10px; background: #0b0f12; }
+.celular-site .tela { border-radius: 27px; overflow: hidden; background: #fff; aspect-ratio: 390 / 660; }
+.celular-site img { width: 100%; height: auto; display: block; padding-top: 22px; background: #fff; }
+.celular-site figcaption { font-size: .8rem; color: var(--texto-suave); text-align: center; margin-top: 10px; }
+@media (max-width: 640px) {
+  .recurso-artigo, .recurso-artigo--inverso { grid-template-columns: 1fr; gap: 18px; }
+  .recurso-artigo--inverso .celular-site { order: 0; }
+  .celular-site { width: 200px; }
+}
+
+/* Tela do app numa janela de navegador (topo das páginas de conteúdo) — desde 14/12/2026 */
+.navegador-site { margin: 28px 0 8px; width: min(960px, calc(100vw - 32px)); position: relative; left: 50%; transform: translateX(-50%); }
+.navegador-site .janela { border-radius: 14px; overflow: hidden; background: #fff; border: 1px solid var(--borda); box-shadow: 0 24px 60px rgba(14, 42, 58, .18); }
+.navegador-site .barra { display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: #EEF2F0; border-bottom: 1px solid var(--borda); }
+.navegador-site .bolinhas { display: flex; gap: 6px; }
+.navegador-site .bolinhas span { width: 11px; height: 11px; border-radius: 50%; background: #F87171; }
+.navegador-site .bolinhas span:nth-child(2) { background: #FBBF24; }
+.navegador-site .bolinhas span:nth-child(3) { background: #34D399; }
+.navegador-site .endereco { flex: 1; max-width: 420px; background: #fff; border-radius: 999px; padding: 4px 14px; font-size: .8rem; color: var(--texto-suave); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.navegador-site img { width: 100%; height: auto; display: block; }
+.navegador-site figcaption { font-size: .85rem; color: var(--texto-suave); text-align: center; margin-top: 12px; }
+@media (max-width: 560px) { .navegador-site .barra { padding: 8px 10px; } .navegador-site .bolinhas span { width: 8px; height: 8px; } }
