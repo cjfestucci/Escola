@@ -1,0 +1,14 @@
+@if (servico.pendente(); as pendente) {
+  <div class="fundo" (click)="servico.fechar()"></div>
+  <div class="painel" role="dialog" aria-modal="true" aria-labelledby="titulo-arquivo-pronto">
+    <p id="titulo-arquivo-pronto" class="titulo">🧾 {{ pendente.titulo }}</p>
+    <p class="arquivo">{{ pendente.arquivo.name }}</p>
+    <div class="botoes">
+      <button type="button" class="botao-primario" (click)="servico.baixarPendente()">Baixar</button>
+      @if (podeCompartilhar()) {
+        <button type="button" class="botao-secundario" (click)="servico.compartilharPendente()">Compartilhar</button>
+      }
+    </div>
+    <button type="button" class="fechar" (click)="servico.fechar()">Fechar</button>
+  </div>
+}

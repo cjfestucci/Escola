@@ -322,6 +322,9 @@
                   {{ cobrandoWhatsAppId() === cobranca.id ? 'Abrindo…' : 'Cobrar no WhatsApp' }}
                 </button>
               }
+              @if (cobranca.paga) {
+                <button type="button" class="botao-icone" (click)="baixarRecibo(cobranca)" aria-label="Baixar recibo" title="Baixar recibo em PDF">🧾</button>
+              }
               @if (!cobranca.paga && formas()?.pix) {
                 <button type="button" class="botao-icone" (click)="abrirPix(cobranca)" aria-label="Ver código Pix" title="Ver código Pix">💠</button>
               }

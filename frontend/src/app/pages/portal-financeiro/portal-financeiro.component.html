@@ -81,6 +81,7 @@
           <div class="acoes">
             @if (cobranca.paga) {
               <span class="status status--pago">Pago</span>
+              <button type="button" class="botao-pix" (click)="baixarRecibo(cobranca)">Baixar recibo</button>
             } @else if (cobranca.vencimento < hojeIso()) {
               <span class="status status--atrasado">Vencido</span>
             } @else {

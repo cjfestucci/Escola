@@ -9,6 +9,7 @@ import { AlunoService } from '../../services/aluno.service';
 import { AuthService } from '../../services/auth.service';
 import { FinanceiroService } from '../../services/financeiro.service';
 import { NotificacaoService } from '../../services/notificacao.service';
+import { CompartilharArquivoService } from '../../services/compartilhar-arquivo.service';
 import { CalendarioComponent } from '../../shared/calendario/calendario.component';
 import { MESES_PT_BR, formatarDataAbsoluta, hojeIso } from '../../shared/data-utils';
 import { LogsModalComponent } from '../../shared/logs-modal/logs-modal.component';
@@ -30,6 +31,7 @@ export class FinanceiroListaComponent implements OnInit {
   private readonly alunoService = inject(AlunoService);
   private readonly route = inject(ActivatedRoute);
   private readonly notificacao = inject(NotificacaoService);
+  private readonly compartilharArquivo = inject(CompartilharArquivoService);
   /** A Secretaria recebe no balcão (lança e marca como paga); editar valor, desmarcar, cancelar e gerar em lote ficam com o financeiro. */
   protected readonly auth = inject(AuthService);
 
@@ -454,6 +456,15 @@ export class FinanceiroListaComponent implements OnInit {
         this.enviandoEmailId.set(null);
         this.notificacao.erro(typeof resposta.error === 'string' ? resposta.error : 'Não foi possível enviar o e-mail.');
       }
+    });
+  }
+
+  /** Gera o recibo e abre o menu de compartilhar do aparelho (WhatsApp, e-mail…) ou o painel com Baixar/Compartilhar. */
+  baixarRecibo(cobranca: Cobranca): void {
+    this.financeiroService.obterRecibo(cobranca).subscribe({
+      next: (arquivo) =>
+        void this.compartilharArquivo.entregar(arquivo, `Recibo — ${cobranca.descricao}`, `Recibo da ${cobranca.descricao} de ${cobranca.alunoNome}.`),
+      error: () => this.notificacao.erro('Não foi possível gerar o recibo. Tente de novo.')
     });
   }
 }

@@ -6,6 +6,7 @@ using Escola.Domain.Entities;
 using Escola.Domain.Enums;
 using Escola.Infrastructure.Auditoria;
 using Escola.Infrastructure.Clientes;
+using Escola.Infrastructure.Storage;
 using Escola.Infrastructure.Data;
 using Escola.Infrastructure.Tempo;
 using Escola.Infrastructure.Email;
@@ -21,7 +22,7 @@ namespace Escola.Api.Controllers;
 [ApiController]
 [Route("api/financeiro")]
 [Authorize]
-public class FinanceiroController(EscolaDbContext db, IEmailSender emailSender, IAuditoriaService auditoria, IRelogioEscola relogio, IPixAutomaticoService pixAutomatico, IClienteAtual clienteAtual) : ControllerBase
+public class FinanceiroController(EscolaDbContext db, IEmailSender emailSender, IAuditoriaService auditoria, IRelogioEscola relogio, IPixAutomaticoService pixAutomatico, IClienteAtual clienteAtual, IFotoStorage fotos) : ControllerBase
 {
     /// <summary>Visão administrativa: todas as cobranças da escola, com filtros opcionais.</summary>
     [HttpGet("cobrancas")]
@@ -313,6 +314,47 @@ public class FinanceiroController(EscolaDbContext db, IEmailSender emailSender, 
             $"Cobrança pelo WhatsApp aberta para {escolhido.Nome}");
         await db.SaveChangesAsync();
         return Ok(new CobrancaWhatsAppDto($"https://wa.me/{escolhido.Numero}?text={Uri.EscapeDataString(mensagem)}", escolhido.Nome));
+    }
+
+    /// <summary>Recibo em PDF de uma mensalidade paga (desde 2026-12-15), com a logo e o nome do clube. Financeiro e secretaria baixam
+    /// de qualquer atleta; o responsável, só dos próprios filhos (mesma checagem do Pix).</summary>
+    [HttpGet("cobrancas/{id:guid}/recibo")]
+    [Authorize(Roles = $"{GruposDePapeis.Balcao},{GruposDePapeis.Responsavel}")]
+    public async Task<IActionResult> Recibo(Guid id)
+    {
+        var cobranca = await ComIncludes().FirstOrDefaultAsync(c => c.Id == id);
+        if (cobranca is null) return NotFound("Cobrança não encontrada.");
+        if (User.IsInRole("Responsavel"))
+        {
+            var responsavelId = this.ResponsavelIdAtual();
+            if (!await db.AlunoResponsaveis.AnyAsync(ar => ar.AlunoId == cobranca.AlunoId && ar.ResponsavelId == responsavelId))
+                return Forbid();
+        }
+        if (!cobranca.Paga || cobranca.Cancelada) return BadRequest("O recibo só sai para mensalidade paga.");
+
+        var responsaveis = await db.AlunoResponsaveis
+            .Where(ar => ar.AlunoId == cobranca.AlunoId)
+            .OrderByDescending(ar => ar.ResponsavelFinanceiro)
+            .Select(ar => ar.Responsavel.Nome)
+            .ToListAsync();
+        var clube = await db.Clientes.AsNoTracking().Where(c => c.Id == clienteAtual.Id).Select(c => c.Nome).FirstAsync();
+        var logoUrl = await db.ConfiguracoesEscola.Select(c => c.LogoUrl).FirstOrDefaultAsync();
+        var hoje = await relogio.HojeAsync();
+
+        var pdf = ReciboPdf.Gerar(new DadosRecibo(
+            clube, logoUrl is null ? null : fotos.Ler(logoUrl), cobranca.Id.ToString("N")[..8].ToUpperInvariant(),
+            responsaveis.FirstOrDefault() ?? "o responsável", cobranca.Aluno.Nome, cobranca.Aluno.Turma?.Nome ?? "-", cobranca.Descricao,
+            cobranca.ValorPago ?? cobranca.Valor, cobranca.PagoEm ?? hoje, hoje));
+        return File(pdf, "application/pdf", $"recibo-{NomeArquivo(cobranca.Aluno.Nome)}-{NomeArquivo(cobranca.Descricao)}.pdf");
+    }
+
+    /// <summary>"Mensalidade - Dezembro/2026" → "mensalidade-dezembro-2026" (sem acento, pra nome de arquivo).</summary>
+    private static string NomeArquivo(string texto)
+    {
+        var semAcento = new string(texto.Normalize(System.Text.NormalizationForm.FormD)
+            .Where(c => System.Globalization.CharUnicodeInfo.GetUnicodeCategory(c) != System.Globalization.UnicodeCategory.NonSpacingMark).ToArray());
+        var partes = System.Text.RegularExpressions.Regex.Split(semAcento.ToLowerInvariant(), "[^a-z0-9]+").Where(p => p.Length > 0);
+        return string.Join('-', partes);
     }
 
     /// <summary>Celular no formato do wa.me ("55" + DDD + número) ou nulo se o telefone não tem DDD + 8 ou 9 dígitos.</summary>

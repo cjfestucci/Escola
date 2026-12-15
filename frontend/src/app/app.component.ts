@@ -5,6 +5,7 @@ import { filter } from 'rxjs';
 import { AuthService } from './services/auth.service';
 import { AvisoAssinaturaComponent } from './shared/aviso-assinatura/aviso-assinatura.component';
 import { NotificacoesComponent } from './shared/notificacoes/notificacoes.component';
+import { CompartilharArquivoComponent } from './shared/compartilhar-arquivo/compartilhar-arquivo.component';
 import { SidebarComponent } from './shared/sidebar/sidebar.component';
 import { TopbarComponent } from './shared/topbar/topbar.component';
 import { WhatsappFlutuanteComponent } from './shared/whatsapp-flutuante/whatsapp-flutuante.component';
@@ -13,7 +14,7 @@ import { ContextoService } from './services/contexto.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, SidebarComponent, TopbarComponent, NotificacoesComponent, AvisoAssinaturaComponent, WhatsappFlutuanteComponent, AvisoConexaoComponent],
+  imports: [RouterOutlet, SidebarComponent, TopbarComponent, NotificacoesComponent, AvisoAssinaturaComponent, WhatsappFlutuanteComponent, AvisoConexaoComponent, CompartilharArquivoComponent],
   templateUrl: './app.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.component.scss'

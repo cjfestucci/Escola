@@ -123,6 +123,7 @@ public class PermissoesDosEndpointsTests(ITestOutputHelper saida)
     [InlineData("POST", "/api/financeiro/cobrancas/{id:guid}/marcar-paga")]
     [InlineData("POST", "/api/financeiro/cobrancas/{id:guid}/enviar-email")]
     [InlineData("POST", "/api/financeiro/cobrancas/{id:guid}/cobrar-whatsapp")]
+    [InlineData("GET", "/api/financeiro/cobrancas/{id:guid}/recibo")]
     [InlineData("POST", "/api/estoque/movimentacoes")]
     [InlineData("POST", "/api/estoque/produtos")]
     public void SecretariaPode(string metodo, string rota) =>

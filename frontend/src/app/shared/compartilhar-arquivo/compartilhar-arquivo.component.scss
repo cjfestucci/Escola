@@ -1,0 +1,86 @@
+.fundo {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 1100;
+}
+
+/* No celular, sobe de baixo (como o menu de compartilhar do sistema); no computador, fica centralizado. */
+.painel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1101;
+  background: #fff;
+  border-radius: 20px 20px 0 0;
+  padding: 22px 20px calc(18px + env(safe-area-inset-bottom));
+  box-shadow: 0 -8px 30px rgba(15, 23, 42, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .painel {
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 380px;
+    border-radius: var(--raio);
+    padding: 24px;
+  }
+}
+
+.titulo {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--cor-texto);
+}
+
+.arquivo {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+  word-break: break-all;
+}
+
+.botoes {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.botoes button {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.botao-primario {
+  background: var(--cor-primaria);
+  color: #fff;
+  border: 1px solid var(--cor-primaria);
+}
+
+.botao-secundario {
+  background: #fff;
+  color: var(--cor-primaria);
+  border: 1px solid var(--cor-primaria);
+}
+
+.fechar {
+  align-self: center;
+  background: none;
+  border: none;
+  color: var(--cor-texto-suave);
+  font-size: 0.9rem;
+  padding: 6px 12px;
+  cursor: pointer;
+}

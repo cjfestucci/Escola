@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, map } from 'rxjs';
 
 import { environment } from '../../environments/environment';
 import {
@@ -70,6 +70,14 @@ export class FinanceiroService {
     return this.http.get<PixCobranca>(`${this.baseUrl}/financeiro/cobrancas/${id}/pix`);
   }
 
+  /** Recibo em PDF de uma mensalidade paga (com a logo do clube), já como arquivo com nome — quem chama decide entre
+   * compartilhar e baixar (CompartilharArquivoService). */
+  obterRecibo(cobranca: Cobranca): Observable<File> {
+    return this.http.get(`${this.baseUrl}/financeiro/cobrancas/${cobranca.id}/recibo`, { responseType: 'blob' }).pipe(
+      map((pdf) => new File([pdf], `recibo-${nomeDeArquivo(cobranca.alunoNome)}-${nomeDeArquivo(cobranca.descricao)}.pdf`, { type: 'application/pdf' }))
+    );
+  }
+
   /** Link do WhatsApp com a mensagem de cobrança pronta (o servidor escolhe o responsável com celular e registra no histórico). */
   cobrarWhatsApp(id: string): Observable<{ link: string; responsavel: string }> {
     return this.http.post<{ link: string; responsavel: string }>(`${this.baseUrl}/financeiro/cobrancas/${id}/cobrar-whatsapp`, {});
@@ -111,4 +119,9 @@ export class FinanceiroService {
   editarConfiguracao(payload: EditarConfiguracaoFinanceira): Observable<ConfiguracaoFinanceira> {
     return this.http.put<ConfiguracaoFinanceira>(`${this.baseUrl}/financeiro/configuracao`, payload);
   }
+}
+
+/** "Mensalidade - Dezembro/2026" → "mensalidade-dezembro-2026" (sem acento, pra nome de arquivo). */
+function nomeDeArquivo(texto: string): string {
+  return texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).join('-');
 }

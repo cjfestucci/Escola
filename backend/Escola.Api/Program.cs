@@ -59,6 +59,19 @@ if (args.Length >= 1 && args[0] == "--gerar-segredo-totp")
     return;
 }
 
+// Diagnóstico do recibo em PDF (QuestPDF): gera um recibo de exemplo, pra conferir no contêiner de produção que a biblioteca
+// nativa e a fonte funcionam (docker compose run --rm api --testar-recibo-pdf /tmp/recibo.pdf).
+if (args.Length >= 1 && args[0] == "--testar-recibo-pdf")
+{
+    var destino = args.Length >= 2 ? args[1] : "recibo-exemplo.pdf";
+    var pdf = Escola.Infrastructure.Financeiro.ReciboPdf.Gerar(new Escola.Infrastructure.Financeiro.DadosRecibo(
+        "Clube Exemplo FC", null, "EXEMPLO1", "Responsável Exemplo", "Atleta Exemplo", "Sub-11", "Mensalidade - Janeiro/2027",
+        99m, new DateOnly(2027, 1, 8), DateOnly.FromDateTime(DateTime.Today)));
+    File.WriteAllBytes(destino, pdf);
+    Console.WriteLine($"Recibo de exemplo gerado: {destino} ({pdf.Length} bytes)");
+    return;
+}
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.

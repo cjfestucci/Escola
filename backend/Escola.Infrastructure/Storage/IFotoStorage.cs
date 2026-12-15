@@ -11,4 +11,8 @@ public interface IFotoStorage
 
     /// <summary>Apaga a foto de uma URL devolvida por <see cref="SalvarAsync"/>. URL desconhecida ou que não é deste armazenamento: ignora.</summary>
     void Excluir(string url);
+
+    /// <summary>Conteúdo de uma foto/logo salva (ex.: a logo do clube no recibo em PDF). URL desconhecida, fora da pasta ou arquivo
+    /// inexistente: nulo.</summary>
+    byte[]? Ler(string url);
 }

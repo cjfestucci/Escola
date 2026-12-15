@@ -16,6 +16,7 @@ import { FichaSaudeService } from '../../services/ficha-saude.service';
 import { FinanceiroService } from '../../services/financeiro.service';
 import { JogoService } from '../../services/jogo.service';
 import { NotificacaoService } from '../../services/notificacao.service';
+import { CompartilharArquivoService } from '../../services/compartilhar-arquivo.service';
 import { SegmentoService } from '../../services/segmento.service';
 import { PresencaService } from '../../services/presenca.service';
 import { RotinaService } from '../../services/rotina.service';
@@ -54,6 +55,7 @@ export class PortalAlunoComponent implements OnInit {
   private readonly jogoService = inject(JogoService);
   protected readonly segmentoService = inject(SegmentoService);
   private readonly notificacao = inject(NotificacaoService);
+  private readonly compartilharArquivo = inject(CompartilharArquivoService);
   private readonly sessao = inject(SessaoService);
 
   protected alunoId = '';
@@ -284,6 +286,15 @@ export class PortalAlunoComponent implements OnInit {
     navigator.clipboard.writeText(codigo).then(() => {
       this.pixCopiado.set(true);
       setTimeout(() => this.pixCopiado.set(false), 2000);
+    });
+  }
+
+  /** Gera o recibo e abre o menu de compartilhar do aparelho (WhatsApp, e-mail…) ou o painel com Baixar/Compartilhar. */
+  baixarRecibo(cobranca: Cobranca): void {
+    this.financeiroService.obterRecibo(cobranca).subscribe({
+      next: (arquivo) =>
+        void this.compartilharArquivo.entregar(arquivo, `Recibo — ${cobranca.descricao}`, `Recibo da ${cobranca.descricao} de ${cobranca.alunoNome}.`),
+      error: () => this.notificacao.erro('Não foi possível gerar o recibo. Tente de novo.')
     });
   }
 }
