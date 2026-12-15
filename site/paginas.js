@@ -2,8 +2,8 @@
 
 // Versão dos Termos de Uso e da Política de Privacidade. Mudou o texto → troque aqui E em
 // AssinaturaService.VersaoTermosUso (backend), que grava qual versão cada clube aceitou no cadastro.
-const VERSAO_DOCUMENTOS = '2026-11-17.1';
-const VIGENCIA_DOCUMENTOS = '17/11/2026';
+const VERSAO_DOCUMENTOS = '2026-12-15.1';
+const VIGENCIA_DOCUMENTOS = '15/12/2026';
 
 // Medição de visitas do site (Cloudflare Web Analytics: sem cookies, não identifica o visitante). O token é público.
 // Só carrega no domínio de produção, pra não contar visita de teste local. A CSP do site (Caddyfile) libera os dois endereços.
@@ -25,12 +25,18 @@ preencher('.dias-teste', DIAS_TESTE);
 preencher('.dias-tolerancia', DIAS_TOLERANCIA);
 preencher('.preco-fixo', formatarReaisCurto(PRECO_MINIMO));
 preencher('.preco-atleta', formatarReais(PRECO_POR_ATLETA_ACIMA));
-// "R$ 59 até 20 atletas, R$ 69 até 30, R$ 129 até 100 e R$ 249 até 300; acima disso, mais R$ 0,60 por atleta"
-const itensFaixas = FAIXAS.map((f, i) => formatarReaisCurto(f.preco) + (i === 0 || i === FAIXAS.length - 1 ? ' até ' + f.ate + ' atletas' : ' até ' + f.ate));
-preencher('.faixas-texto', itensFaixas.slice(0, -1).join(', ') + ' e ' + itensFaixas[itensFaixas.length - 1] + '; acima disso, mais ' + formatarReais(PRECO_POR_ATLETA_ACIMA) + ' por atleta');
+// "R$ 69 até 50 atletas, R$ 99 até 150 e R$ 129 acima de 150 atletas, sem limite" (última faixa sem limite: ate = Infinity)
+const semLimite = !Number.isFinite(FAIXAS[FAIXAS.length - 1].ate);
+const comLimite = semLimite ? FAIXAS.slice(0, -1) : FAIXAS;
+const itensFaixas = comLimite.map((f, i) => formatarReaisCurto(f.preco) + (i === 0 ? ' até ' + f.ate + ' atletas' : ' até ' + f.ate));
+const ultimaComLimite = comLimite[comLimite.length - 1];
+const textoAcima = semLimite
+  ? formatarReaisCurto(FAIXAS[FAIXAS.length - 1].preco) + ' acima de ' + ultimaComLimite.ate + ' atletas, sem limite'
+  : 'acima disso, mais ' + formatarReais(PRECO_POR_ATLETA_ACIMA) + ' por atleta';
+preencher('.faixas-texto', semLimite ? itensFaixas.join(', ') + ' e ' + textoAcima : itensFaixas.join(', ') + '; ' + textoAcima);
 document.querySelectorAll('.tabela-faixas').forEach((tabela) => {
-  FAIXAS.forEach((f, i) => {
-    const de = i === 0 ? 1 : FAIXAS[i - 1].ate + 1;
+  comLimite.forEach((f, i) => {
+    const de = i === 0 ? 1 : comLimite[i - 1].ate + 1;
     const linha = document.createElement('div');
     linha.className = 'linha';
     linha.innerHTML = '<span>' + (i === 0 ? 'Até ' + f.ate + ' atletas' : de + ' a ' + f.ate + ' atletas') + '</span><strong>' + formatarReaisCurto(f.preco) + '</strong>';
@@ -38,7 +44,9 @@ document.querySelectorAll('.tabela-faixas').forEach((tabela) => {
   });
   const mais = document.createElement('div');
   mais.className = 'linha';
-  mais.innerHTML = '<span>Acima de ' + FAIXAS[FAIXAS.length - 1].ate + ' atletas</span><strong>+ ' + formatarReais(PRECO_POR_ATLETA_ACIMA) + ' por atleta</strong>';
+  mais.innerHTML = semLimite
+    ? '<span>Acima de ' + ultimaComLimite.ate + ' atletas, sem limite</span><strong>' + formatarReaisCurto(FAIXAS[FAIXAS.length - 1].preco) + '</strong>'
+    : '<span>Acima de ' + ultimaComLimite.ate + ' atletas</span><strong>+ ' + formatarReais(PRECO_POR_ATLETA_ACIMA) + ' por atleta</strong>';
   tabela.appendChild(mais);
 });
 preencher('.versao-termos', VERSAO_DOCUMENTOS);

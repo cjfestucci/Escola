@@ -85,6 +85,16 @@ export function faixaDoPlano(plano: PlanoAssinatura, atletas: number): FaixaPlan
   return plano.faixas.find((f) => atletas <= f.atletasAte) ?? null;
 }
 
+/** Faixa final sem limite de atletas (`*` na configuração da API, que chega como o maior inteiro de 32 bits). */
+export const ATLETAS_SEM_LIMITE = 2147483647;
+
+/** "Plano até 50 atletas" ou, na faixa sem limite, "Plano acima de 150 atletas". */
+export function rotuloFaixa(plano: PlanoAssinatura, faixa: FaixaPlano): string {
+  if (faixa.atletasAte < ATLETAS_SEM_LIMITE) return `Plano até ${faixa.atletasAte} atletas`;
+  const anterior = plano.faixas[plano.faixas.indexOf(faixa) - 1];
+  return anterior ? `Plano acima de ${anterior.atletasAte} atletas` : 'Plano sem limite de atletas';
+}
+
 /** Atletas acima da última faixa, cobrados à parte. */
 export function atletasAcimaDaUltimaFaixa(plano: PlanoAssinatura, atletas: number): number {
   const ultima = plano.faixas[plano.faixas.length - 1];

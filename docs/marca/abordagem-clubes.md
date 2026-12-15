@@ -96,7 +96,7 @@ Mandar o áudio **depois** de uma linha de texto ("Oi, [nome]! Te mandei um áud
 >
 > Funciona no navegador do celular, sem instalar nada. O site é gestortatico.com.br.
 >
-> No piloto, eu cadastro seus atletas e turmas e você usa 3 meses grátis. Depois disso, o plano até 20 atletas custa R$ 59 por mês, com 25% de desconto nas 12 primeiras mensalidades.
+> No piloto, eu cadastro seus atletas e turmas e você usa 3 meses grátis. Depois disso, o plano até 50 atletas custa R$ 69 por mês (até 150, R$ 99), com 25% de desconto nas 12 primeiras mensalidades.
 
 Depois dessa mensagem, proponha a conversa: "Posso te mostrar em 15 minutos? Qual o melhor dia?"
 
@@ -114,5 +114,5 @@ Depois dessa mensagem, proponha a conversa: "Posso te mostrar em 15 minutos? Qua
 - **Link do piloto:** `https://app.gestortatico.com.br/assinar?cupom=FUNDADOR` — o cupom entra sozinho (3 meses grátis e depois 25% nas 12 primeiras mensalidades; até 10 clubes). Mande só depois do "sim" e, de preferência, faça o cadastro junto com a pessoa.
 - **Instagram:** no máximo 3 ou 4 mensagens por dia, uma de cada vez e escritas à mão (a conta passou por verificação de identidade em 11/2026). Para quem você tem o número, prefira o WhatsApp.
 - **Não prometer:** baixa automática do Pix (hoje o clube marca o pagamento como recebido), suporte por WhatsApp e tabela de classificação do campeonato.
-- **Preço pelo tamanho do clube** (manter igual a `site/precos.js`): R$ 59 até 20 atletas, R$ 69 até 30, R$ 129 até 100, R$ 189 até 200, R$ 249 até 300.
+- **Preço pelo tamanho do clube** (manter igual a `site/precos.js`): R$ 69 até 50 atletas, R$ 99 até 150 e R$ 129 acima de 150, sem limite (desde 15/12/2026).
 - **Anotar** quem foi abordado, quando e a resposta, para não repetir a mensagem e saber quando fazer o retorno.

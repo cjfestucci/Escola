@@ -2,8 +2,12 @@ using System.Globalization;
 
 namespace Escola.Infrastructure.Assinaturas;
 
-/// <summary>Uma faixa de preço: vale até <paramref name="AtletasAte"/> atletas.</summary>
-public record FaixaPreco(int AtletasAte, decimal Preco);
+/// <summary>Uma faixa de preço: vale até <paramref name="AtletasAte"/> atletas (<see cref="SemLimite"/> = qualquer quantidade).</summary>
+public record FaixaPreco(int AtletasAte, decimal Preco)
+{
+    /// <summary>Faixa final sem limite de atletas (escrita <c>*</c> na configuração, ex.: <c>"*=129"</c>).</summary>
+    public const int SemLimite = int.MaxValue;
+}
 
 /// <summary>Plano e regras da assinatura pelo site (seção <c>Assinatura</c>, por deploy). A tabela de preços do site institucional
 /// (<c>site/precos.js</c>) precisa ficar igual a <see cref="Faixas"/>/<see cref="PrecoPorAtletaAcima"/>.</summary>
@@ -11,18 +15,20 @@ public class OpcoesAssinatura
 {
     public const string Secao = "Assinatura";
 
-    /// <summary>Faixas padrão (desde 2026-11-09): R$ 59 até 20 atletas, R$ 69 até 30, R$ 129 até 100, R$ 189 até 200 e R$ 249 até 300.</summary>
-    public const string FaixasPadrao = "20=59;30=69;100=129;200=189;300=249";
+    /// <summary>Faixas padrão (desde 2026-12-15): R$ 69 até 50 atletas, R$ 99 até 150 e R$ 129 acima disso, sem limite. Antes (2026-11-09):
+    /// R$ 59 até 20, R$ 69 até 30, R$ 129 até 100, R$ 189 até 200, R$ 249 até 300 e + R$ 0,60 por atleta.</summary>
+    public const string FaixasPadrao = "50=69;150=99;*=129";
 
     /// <summary>Dias de teste grátis. 0 = sem teste: o clube paga a 1ª fatura antes de receber o acesso.</summary>
     public int DiasTeste { get; set; } = 7;
 
-    /// <summary>Faixas de preço por quantidade de atletas, no formato <c>"ate=preco;ate=preco"</c>. O valor é o da <b>primeira faixa que
+    /// <summary>Faixas de preço por quantidade de atletas, no formato <c>"ate=preco;ate=preco"</c>; <c>*</c> no lugar do número = sem limite (só faz sentido na última). O valor é o da <b>primeira faixa que
     /// comporta</b> o número de atletas. Configuração inválida cai nas faixas padrão (nunca cobra um valor errado por engano).</summary>
     public string Faixas { get; set; } = FaixasPadrao;
 
-    /// <summary>Valor de cada atleta <b>acima da última faixa</b> (soma-se ao preço dela).</summary>
-    public decimal PrecoPorAtletaAcima { get; set; } = 0.60m;
+    /// <summary>Valor de cada atleta <b>acima da última faixa</b> (soma-se ao preço dela). Sem efeito quando a última faixa é sem limite
+    /// (<c>*</c>), que é o padrão desde 2026-12-15.</summary>
+    public decimal PrecoPorAtletaAcima { get; set; }
 
     /// <summary>Dias depois do vencimento até suspender o acesso.</summary>
     public int DiasToleranciaAtraso { get; set; } = 7;
@@ -49,7 +55,8 @@ public class OpcoesAssinatura
         foreach (var parte in (Faixas ?? string.Empty).Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
         {
             var par = parte.Split('=', 2, StringSplitOptions.TrimEntries);
-            if (par.Length != 2 || !int.TryParse(par[0], NumberStyles.None, CultureInfo.InvariantCulture, out var ate) || ate < 1
+            var ate = FaixaPreco.SemLimite;
+            if (par.Length != 2 || (par[0] != "*" && (!int.TryParse(par[0], NumberStyles.None, CultureInfo.InvariantCulture, out ate) || ate < 1))
                 || !decimal.TryParse(par[1], NumberStyles.Number, CultureInfo.InvariantCulture, out var preco) || preco <= 0)
                 return Padrao();
             lidas.Add(new FaixaPreco(ate, preco));
@@ -61,11 +68,11 @@ public class OpcoesAssinatura
         return lidas;
 
         static IReadOnlyList<FaixaPreco> Padrao() =>
-            new[] { new FaixaPreco(20, 59m), new FaixaPreco(30, 69m), new FaixaPreco(100, 129m), new FaixaPreco(200, 189m), new FaixaPreco(300, 249m) };
+            new[] { new FaixaPreco(50, 69m), new FaixaPreco(150, 99m), new FaixaPreco(FaixaPreco.SemLimite, 129m) };
     }
 
     /// <summary>Valor da primeira faixa que comporta os atletas; acima da última, o preço dela + <see cref="PrecoPorAtletaAcima"/> por atleta
-    /// extra (com os valores padrão: R$ 59 até 20, R$ 69 até 30, R$ 129 até 100, R$ 189 até 200, R$ 249 até 300, depois + R$ 0,60 por atleta).</summary>
+    /// extra (com os valores padrão: R$ 69 até 50, R$ 99 até 150 e R$ 129 acima disso, sem limite).</summary>
     public decimal CalcularValor(int atletas)
     {
         var faixas = ListarFaixas();

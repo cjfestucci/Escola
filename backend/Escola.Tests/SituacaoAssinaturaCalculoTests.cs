@@ -131,28 +131,30 @@ public class SituacaoAssinaturaCalculoTests
 
     /// <summary>Faixas padrão (decisão de 2026-11-09): R$ 59 até 20, R$ 69 até 30, R$ 129 até 100, R$ 189 até 200, R$ 249 até 300 e + R$ 0,60 por atleta acima.</summary>
     [Theory]
-    [InlineData(0, 59)]
-    [InlineData(20, 59)]
-    [InlineData(21, 69)]
-    [InlineData(30, 69)]
-    [InlineData(31, 129)]
-    [InlineData(100, 129)]
-    [InlineData(101, 189)]
-    [InlineData(200, 189)]
-    [InlineData(201, 249)]
-    [InlineData(300, 249)]
-    [InlineData(301, 249.60)]
-    [InlineData(500, 369)]
-    public void ValorSegueAsFaixasEDepoisUmValorPorAtleta(int atletas, double esperado) =>
+    [InlineData(1, 69)]
+    [InlineData(50, 69)]
+    [InlineData(51, 99)]
+    [InlineData(150, 99)]
+    [InlineData(151, 129)]
+    [InlineData(500, 129)]
+    [InlineData(5000, 129)]
+    public void ValorSegueAsFaixasEAUltimaNaoTemLimite(int atletas, double esperado) =>
         Assert.Equal((decimal)esperado, new OpcoesAssinatura().CalcularValor(atletas));
 
     [Theory]
     [InlineData("50=100;100=200", 50, 100)]
     [InlineData("100=200;50=100", 51, 200)]
-    [InlineData("abc", 40, 129)]
-    [InlineData("20=0;30=69", 40, 129)]
-    [InlineData("20=59;20=69", 40, 129)]
-    [InlineData("", 40, 129)]
+    [InlineData("30=50;*=80", 31, 80)]
+    [InlineData("*=80;30=50", 1000, 80)]
+    [InlineData("abc", 40, 69)]
+    [InlineData("20=0;30=69", 40, 69)]
+    [InlineData("20=59;20=69", 40, 69)]
+    [InlineData("x=59", 40, 69)]
+    [InlineData("", 40, 69)]
     public void FaixasConfiguradasSaoLidasEInvalidasCaemNoPadrao(string faixas, int atletas, double esperado) =>
         Assert.Equal((decimal)esperado, new OpcoesAssinatura { Faixas = faixas }.CalcularValor(atletas));
+
+    [Fact]
+    public void SemFaixaSemLimiteAcimaDaUltimaSomaOValorPorAtleta() =>
+        Assert.Equal(205m, new OpcoesAssinatura { Faixas = "50=100;100=200", PrecoPorAtletaAcima = 0.5m }.CalcularValor(110));
 }

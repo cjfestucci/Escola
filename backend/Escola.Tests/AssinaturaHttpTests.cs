@@ -21,7 +21,7 @@ public partial class AssinaturaHttpTests(ApiFactory api) : IClassFixture<ApiFact
 
     private static object Cadastro(string email, string cpfCnpj = Cnpj, bool aceite = true) => new
     {
-        nomeClube = "Clube Teste Assinatura", cpfCnpj, cidade = "Campinas", atletas = 40,
+        nomeClube = "Clube Teste Assinatura", cpfCnpj, cidade = "Campinas", atletas = 100,
         nomeAdmin = "Maria Dona do Clube", email, celular = "(19) 99999-8888", aceiteTermos = aceite
     };
 
@@ -53,8 +53,8 @@ public partial class AssinaturaHttpTests(ApiFactory api) : IClassFixture<ApiFact
     {
         var plano = await api.CreateClient().GetFromJsonAsync<JsonElement>("/api/assinaturas/plano", Json);
         var faixas = plano.GetProperty("faixas").EnumerateArray().Select(f => (f.GetProperty("atletasAte").GetInt32(), f.GetProperty("preco").GetDecimal())).ToArray();
-        Assert.Equal(new[] { (20, 59m), (30, 69m), (100, 129m), (200, 189m), (300, 249m) }, faixas);
-        Assert.Equal(0.60m, plano.GetProperty("precoPorAtletaAcima").GetDecimal());
+        Assert.Equal(new[] { (50, 69m), (150, 99m), (int.MaxValue, 129m) }, faixas);
+        Assert.Equal(0m, plano.GetProperty("precoPorAtletaAcima").GetDecimal());
         Assert.Equal(7, plano.GetProperty("diasTeste").GetInt32());
     }
 
@@ -75,7 +75,7 @@ public partial class AssinaturaHttpTests(ApiFactory api) : IClassFixture<ApiFact
         resposta.EnsureSuccessStatusCode();
         var cadastro = await resposta.Content.ReadFromJsonAsync<JsonElement>(Json);
         Assert.Equal("EmTeste", cadastro.GetProperty("situacao").GetString());
-        Assert.Equal(129m, cadastro.GetProperty("valorMensal").GetDecimal()); // 40 atletas: faixa de até 100
+        Assert.Equal(99m, cadastro.GetProperty("valorMensal").GetDecimal()); // 100 atletas: faixa de até 150
         Assert.Equal(JsonValueKind.Null, cadastro.GetProperty("linkPagamento").ValueKind); // com teste, nada a pagar agora
         var testeAte = DateOnly.Parse(cadastro.GetProperty("testeAte").GetString()!);
 
@@ -203,18 +203,18 @@ public partial class AssinaturaHttpTests(ApiFactory api) : IClassFixture<ApiFact
             await db.SaveChangesAsync();
         }
 
-        // Ainda no teste: vale o número informado no cadastro (40 → R$ 129), mesmo com 5 atletas cadastrados.
+        // Ainda no teste: vale o número informado no cadastro (100 → R$ 99), mesmo com 5 atletas cadastrados.
         var minha = await AtualizarAsync(admin);
-        Assert.Equal(129m, minha.GetProperty("valorMensal").GetDecimal());
+        Assert.Equal(99m, minha.GetProperty("valorMensal").GetDecimal());
 
-        // Pagou a 1ª; a próxima fatura vence em 20 dias: o valor passa a seguir os 5 atletas ATIVOS (faixa de até 20 → R$ 59), também na fatura em aberto.
+        // Pagou a 1ª; a próxima fatura vence em 20 dias: o valor passa a seguir os 5 atletas ATIVOS (faixa de até 50 → R$ 69), também na fatura em aberto.
         api.Asaas.Pagar(api.Asaas.Assinaturas[idAssinatura][0].PagamentoId);
-        var proxima = api.Asaas.GerarFatura(idAssinatura, Hoje.AddDays(20), 129m);
+        var proxima = api.Asaas.GerarFatura(idAssinatura, Hoje.AddDays(20), 99m);
         minha = await AtualizarAsync(admin);
         Assert.Equal("Ativa", minha.GetProperty("situacao").GetString());
-        Assert.Equal(59m, minha.GetProperty("valorMensal").GetDecimal());
+        Assert.Equal(69m, minha.GetProperty("valorMensal").GetDecimal());
         Assert.Equal(5, minha.GetProperty("atletasCobrados").GetInt32());
-        Assert.Equal(59m, api.Asaas.Pagamentos[proxima].Valor);
+        Assert.Equal(69m, api.Asaas.Pagamentos[proxima].Valor);
 
         // Coordenador não cancela; o Admin cancela, e o acesso segue até o vencimento da fatura em aberto.
         var coordenadorEmail = $"coord.{Guid.NewGuid():N}@clube.test";
@@ -313,7 +313,7 @@ public partial class AssinaturaHttpTests(ApiFactory api) : IClassFixture<ApiFact
 
         // Pagou a 1ª e a próxima já vence em 2 dias: recibo numa rodada, lembrete na seguinte, e nada se repete.
         api.Asaas.Pagar(api.Asaas.Assinaturas[idAssinatura][0].PagamentoId);
-        var proxima = api.Asaas.GerarFatura(idAssinatura, Hoje.AddDays(2), 129m);
+        var proxima = api.Asaas.GerarFatura(idAssinatura, Hoje.AddDays(2), 99m);
         for (var i = 0; i < 3; i++) await AtualizarAsync(admin);
         Assert.Equal(1, Avisos("Pagamento confirmado"));
         Assert.Equal(1, Avisos("Sua mensalidade vence em"));

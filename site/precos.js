@@ -1,15 +1,14 @@
 // Tabela de preços do site — um lugar só.
 // Iguais à configuração Assinatura:* da API (a tela de cadastro do app lê de lá). Mudou um, mude o outro.
-// Desde 2026-11-09: preço por faixa de atletas (vale a primeira faixa que comporta o clube); acima da última, o preço dela
-// + PRECO_POR_ATLETA_ACIMA por atleta extra. Iguais a Assinatura:Faixas e Assinatura:PrecoPorAtletaAcima da API.
+// Desde 2026-12-15: preço por faixa de atletas (vale a primeira faixa que comporta o clube); a última é sem limite (ate: Infinity,
+// "*" em Assinatura:Faixas). Iguais a Assinatura:Faixas ("50=69;150=99;*=129") e Assinatura:PrecoPorAtletaAcima (0) da API.
+// Antes (2026-11-09): R$ 59 até 20, R$ 69 até 30, R$ 129 até 100, R$ 189 até 200, R$ 249 até 300 e + R$ 0,60 por atleta.
 const FAIXAS = [
-  { ate: 20, preco: 59 },
-  { ate: 30, preco: 69 },
-  { ate: 100, preco: 129 },
-  { ate: 200, preco: 189 },
-  { ate: 300, preco: 249 }
+  { ate: 50, preco: 69 },
+  { ate: 150, preco: 99 },
+  { ate: Infinity, preco: 129 }
 ];
-const PRECO_POR_ATLETA_ACIMA = 0.6;
+const PRECO_POR_ATLETA_ACIMA = 0;
 const PRECO_MINIMO = FAIXAS[0].preco;
 const DIAS_TESTE = 7;
 // Dias de atraso até suspender o acesso (Assinatura:DiasToleranciaAtraso).

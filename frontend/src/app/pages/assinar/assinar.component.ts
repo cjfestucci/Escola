@@ -15,6 +15,7 @@ import {
   formatarReais,
   atletasAcimaDaUltimaFaixa,
   faixaDoPlano,
+  rotuloFaixa,
   valorDoPlano
 } from '../../models/assinatura.model';
 import { AssinaturaService } from '../../services/assinatura.service';
@@ -44,6 +45,7 @@ export class AssinarComponent implements OnInit {
   protected readonly formatarReais = formatarReais;
   protected readonly atletasAcimaDaUltimaFaixa = atletasAcimaDaUltimaFaixa;
   protected readonly faixaDoPlano = faixaDoPlano;
+  protected readonly rotuloFaixa = rotuloFaixa;
   protected readonly formatarData = formatarDataAbsoluta;
   protected readonly urlSite = environment.urlSite;
   protected readonly empresaCobranca = EMPRESA_COBRANCA;

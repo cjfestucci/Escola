@@ -11,7 +11,7 @@ Clientes criados à mão (antes do site, ou escola infantil) **não têm assinat
 | Tema | Decisão |
 |---|---|
 | Teste grátis | **7 dias, configurável** (`Assinatura:DiasTeste`; **0 = sem teste**, paga antes de entrar). Sem cartão no cadastro. |
-| Preço | **Por faixa de atletas: R$ 59 até 20, R$ 69 até 30, R$ 129 até 100, R$ 189 até 200, R$ 249 até 300 e + R$ 0,60 por atleta acima de 300** (desde 2026-11-09; antes R$ 60 até 20 + R$ 4 por atleta, e antes R$ 99 + R$ 3). `Assinatura:Faixas` (texto `"20=59;30=69;100=129;200=189;300=249"`) e `Assinatura:PrecoPorAtletaAcima`; o site tem os mesmos em `site/precos.js`. Baixar o preço não exige aviso; **subir exige 30 dias** (Termos). |
+| Preço | **Por faixa de atletas: R$ 69 até 50, R$ 99 até 150 e R$ 129 acima de 150, sem limite** (desde 2026-12-15; antes, desde 2026-11-09, R$ 59 até 20, R$ 69 até 30, R$ 129 até 100, R$ 189 até 200, R$ 249 até 300 e + R$ 0,60 por atleta; antes R$ 60 até 20 + R$ 4 por atleta, e antes R$ 99 + R$ 3). `Assinatura:Faixas` (texto `"50=69;150=99;*=129"`, `*` = sem limite) e `Assinatura:PrecoPorAtletaAcima`; o site tem os mesmos em `site/precos.js`. Baixar o preço não exige aviso; **subir exige 30 dias** (Termos). |
 | 1ª fatura | Pelos atletas **informados no cadastro**. (Recalcular pelos atletas ativos é da fase 2.) |
 | Formas de pagamento | **Pix, cartão e boleto** — o clube escolhe na página de pagamento do Asaas (`billingType: UNDEFINED`); nunca recebemos dado de cartão. |
 | Atraso | Suspende **7 dias depois do vencimento, configurável** (`Assinatura:DiasToleranciaAtraso`). |

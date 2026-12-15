@@ -117,7 +117,7 @@
         <h2>Plano completo</h2>
         @if (plano(); as p) {
           @if (faixaDoPlano(p, atletas()); as faixa) {
-            <div class="linha"><span>Plano até {{ faixa.atletasAte }} atletas</span><span>{{ formatarReais(faixa.preco) }}</span></div>
+            <div class="linha"><span>{{ rotuloFaixa(p, faixa) }}</span><span>{{ formatarReais(faixa.preco) }}</span></div>
           } @else {
             <div class="linha"><span>Plano até {{ p.faixas[p.faixas.length - 1].atletasAte }} atletas</span><span>{{ formatarReais(p.faixas[p.faixas.length - 1].preco) }}</span></div>
             @if (atletasAcimaDaUltimaFaixa(p, atletas()); as excedentes) {
