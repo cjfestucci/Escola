@@ -350,7 +350,7 @@ p { margin: 0 0 1em; }
 }
 
 /* Tela do app numa janela de navegador (topo das páginas de conteúdo) — desde 14/12/2026 */
-.navegador-site { margin: 28px 0 8px; width: min(960px, calc(100vw - 32px)); position: relative; left: 50%; transform: translateX(-50%); }
+.navegador-site { margin: 28px 0 8px; }
 .navegador-site .janela { border-radius: 14px; overflow: hidden; background: #fff; border: 1px solid var(--borda); box-shadow: 0 24px 60px rgba(14, 42, 58, .18); }
 .navegador-site .barra { display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: #EEF2F0; border-bottom: 1px solid var(--borda); }
 .navegador-site .bolinhas { display: flex; gap: 6px; }
