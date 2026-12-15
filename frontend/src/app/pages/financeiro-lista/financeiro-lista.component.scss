@@ -549,3 +549,9 @@
     gap: 8px;
   }
 }
+
+/* Cobrar no WhatsApp (só em cobrança atrasada): verde do WhatsApp, cor semântica de propósito (não é a cor da marca). */
+.botao-whatsapp {
+  color: #128c4a;
+  font-weight: 600;
+}

@@ -72,6 +72,7 @@ export class FinanceiroListaComponent implements OnInit {
   readonly pixCopiado = signal(false);
 
   readonly enviandoEmailId = signal<string | null>(null);
+  readonly cobrandoWhatsAppId = signal<string | null>(null);
 
   alunoId = '';
   descricao = '';
@@ -416,6 +417,29 @@ export class FinanceiroListaComponent implements OnInit {
     navigator.clipboard.writeText(codigo).then(() => {
       this.pixCopiado.set(true);
       setTimeout(() => this.pixCopiado.set(false), 2000);
+    });
+  }
+
+  /** Abre o WhatsApp do responsável com a cobrança pronta. A aba é aberta já no clique (senão o navegador bloqueia como pop-up)
+   * e recebe o endereço quando o servidor responde. */
+  cobrarWhatsApp(cobranca: Cobranca): void {
+    const aba = window.open('', '_blank');
+    this.cobrandoWhatsAppId.set(cobranca.id);
+    this.financeiroService.cobrarWhatsApp(cobranca.id).subscribe({
+      next: ({ link, responsavel }) => {
+        this.cobrandoWhatsAppId.set(null);
+        if (!aba) {
+          this.notificacao.erro('O navegador bloqueou a nova aba. Permita pop-ups para este site e tente de novo.');
+          return;
+        }
+        aba.location.href = link;
+        this.notificacao.info(`WhatsApp aberto com a cobrança para ${responsavel}. Confira a mensagem e toque em enviar.`);
+      },
+      error: (resposta) => {
+        this.cobrandoWhatsAppId.set(null);
+        aba?.close();
+        this.notificacao.erro(typeof resposta.error === 'string' ? resposta.error : 'Não foi possível preparar a cobrança pelo WhatsApp.');
+      }
     });
   }
 

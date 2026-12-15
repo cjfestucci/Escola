@@ -70,6 +70,11 @@ export class FinanceiroService {
     return this.http.get<PixCobranca>(`${this.baseUrl}/financeiro/cobrancas/${id}/pix`);
   }
 
+  /** Link do WhatsApp com a mensagem de cobrança pronta (o servidor escolhe o responsável com celular e registra no histórico). */
+  cobrarWhatsApp(id: string): Observable<{ link: string; responsavel: string }> {
+    return this.http.post<{ link: string; responsavel: string }>(`${this.baseUrl}/financeiro/cobrancas/${id}/cobrar-whatsapp`, {});
+  }
+
   enviarEmail(id: string): Observable<void> {
     return this.http.post<void>(`${this.baseUrl}/financeiro/cobrancas/${id}/enviar-email`, {});
   }

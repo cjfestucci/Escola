@@ -27,3 +27,6 @@ public record CobrancaDto(
 
 /// <summary>Pix recebido que não deu baixa sozinho. <c>Motivo</c>: "CobrancaCancelada" ou "CobrancaJaPaga".</summary>
 public record PendenciaPixDto(Guid Id, Guid CobrancaId, string AlunoNome, string Descricao, decimal ValorRecebido, DateTime? RecebidoEm, string Motivo);
+
+/// <summary>Link do WhatsApp com a mensagem de cobrança pronta e o nome do responsável escolhido.</summary>
+public record CobrancaWhatsAppDto(string Link, string Responsavel);

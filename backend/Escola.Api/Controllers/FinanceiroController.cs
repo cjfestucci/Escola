@@ -5,6 +5,7 @@ using Escola.Api.Dtos.Requests;
 using Escola.Domain.Entities;
 using Escola.Domain.Enums;
 using Escola.Infrastructure.Auditoria;
+using Escola.Infrastructure.Clientes;
 using Escola.Infrastructure.Data;
 using Escola.Infrastructure.Tempo;
 using Escola.Infrastructure.Email;
@@ -20,7 +21,7 @@ namespace Escola.Api.Controllers;
 [ApiController]
 [Route("api/financeiro")]
 [Authorize]
-public class FinanceiroController(EscolaDbContext db, IEmailSender emailSender, IAuditoriaService auditoria, IRelogioEscola relogio, IPixAutomaticoService pixAutomatico) : ControllerBase
+public class FinanceiroController(EscolaDbContext db, IEmailSender emailSender, IAuditoriaService auditoria, IRelogioEscola relogio, IPixAutomaticoService pixAutomatico, IClienteAtual clienteAtual) : ControllerBase
 {
     /// <summary>Visão administrativa: todas as cobranças da escola, com filtros opcionais.</summary>
     [HttpGet("cobrancas")]
@@ -272,6 +273,70 @@ public class FinanceiroController(EscolaDbContext db, IEmailSender emailSender, 
             await emailSender.EnviarAsync(responsavel.Email, responsavel.Nome, $"Cobrança — {cobranca.Descricao}", corpo);
 
         return Ok();
+    }
+
+    /// <summary>Prepara a cobrança pelo WhatsApp (desde 2026-12-15): escolhe o responsável (o financeiro primeiro) que tem celular, monta
+    /// a mensagem com o valor atualizado, os dias de atraso e o Pix copia e cola (se o Pix estiver ativo) e devolve o link <c>wa.me</c>.
+    /// Quem envia é a pessoa, no próprio WhatsApp: o sistema não manda nada sozinho. Fica no histórico da cobrança.</summary>
+    [HttpPost("cobrancas/{id:guid}/cobrar-whatsapp")]
+    [Authorize(Roles = GruposDePapeis.Balcao)]
+    public async Task<ActionResult<CobrancaWhatsAppDto>> CobrarWhatsApp(Guid id)
+    {
+        var cobranca = await ComIncludes().FirstOrDefaultAsync(c => c.Id == id);
+        if (cobranca is null) return NotFound("Cobrança não encontrada.");
+        if (cobranca.Paga || cobranca.Cancelada) return BadRequest("Só dá para cobrar uma mensalidade em aberto.");
+
+        var responsaveis = await db.AlunoResponsaveis
+            .Where(ar => ar.AlunoId == cobranca.AlunoId)
+            .Select(ar => new { ar.ResponsavelFinanceiro, ar.Responsavel.Nome, ar.Responsavel.Telefone })
+            .ToListAsync();
+        var escolhido = responsaveis
+            .Select(r => new { r.ResponsavelFinanceiro, r.Nome, Numero = NumeroWhatsApp(r.Telefone) })
+            .Where(r => r.Numero is not null)
+            .OrderByDescending(r => r.ResponsavelFinanceiro)
+            .FirstOrDefault();
+        if (escolhido is null)
+            return BadRequest("Nenhum responsável deste atleta tem celular cadastrado. Cadastre na Matrícula, na aba dos responsáveis.");
+
+        var hoje = await relogio.HojeAsync();
+        var config = await db.ConfiguracoesFinanceiras.FirstOrDefaultAsync();
+        var encargos = EncargosCobranca.Calcular(cobranca.Valor, cobranca.Vencimento, hoje, cobranca.Paga, cobranca.Cancelada, config.ToPolitica());
+        var valorAtualizado = cobranca.Valor + encargos.Total;
+        string? codigoPix = null;
+        if (config is not { PagamentoPixAtivo: false })
+            (codigoPix, _, _) = await GerarCodigoPixAsync(cobranca, config, valorAtualizado);
+        var clube = await db.Clientes.AsNoTracking().Where(c => c.Id == clienteAtual.Id).Select(c => c.Nome).FirstAsync();
+
+        var mensagem = MensagemCobrancaWhatsApp(escolhido.Nome, cobranca.Aluno.Nome, clube, cobranca.Descricao, cobranca.Vencimento,
+            hoje.DayNumber - cobranca.Vencimento.DayNumber, valorAtualizado, encargos.Total > 0, codigoPix);
+        auditoria.Registrar(nameof(Cobranca), cobranca.Id, AcaoAuditoria.Editado, this.UsuarioIdAtual(),
+            $"Cobrança pelo WhatsApp aberta para {escolhido.Nome}");
+        await db.SaveChangesAsync();
+        return Ok(new CobrancaWhatsAppDto($"https://wa.me/{escolhido.Numero}?text={Uri.EscapeDataString(mensagem)}", escolhido.Nome));
+    }
+
+    /// <summary>Celular no formato do wa.me ("55" + DDD + número) ou nulo se o telefone não tem DDD + 8 ou 9 dígitos.</summary>
+    internal static string? NumeroWhatsApp(string? telefone)
+    {
+        var d = new string((telefone ?? string.Empty).Where(char.IsAsciiDigit).ToArray());
+        if ((d.Length == 12 || d.Length == 13) && d.StartsWith("55")) d = d[2..];
+        return d.Length is 10 or 11 ? "55" + d : null;
+    }
+
+    internal static string MensagemCobrancaWhatsApp(string responsavel, string atleta, string clube, string descricao, DateOnly vencimento,
+        int diasAtraso, decimal valor, bool comEncargos, string? codigoPix)
+    {
+        static string Primeiro(string nome) => nome.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? nome;
+        var pt = new System.Globalization.CultureInfo("pt-BR");
+        var atraso = diasAtraso > 0 ? $" e está em aberto há {diasAtraso} {(diasAtraso == 1 ? "dia" : "dias")}" : " e ainda está em aberto";
+        var texto = new System.Text.StringBuilder()
+            .Append($"Olá, {Primeiro(responsavel)}! Tudo bem? Aqui é do {clube}.\n\n")
+            .Append($"A {descricao} de {Primeiro(atleta)} venceu em {vencimento.ToString("dd/MM/yyyy", pt)}{atraso}. ")
+            .Append($"Valor{(comEncargos ? " atualizado" : "")}: R$ {valor.ToString("N2", pt)}.\n\n");
+        if (codigoPix is not null)
+            texto.Append("Para pagar pelo Pix, copie o código abaixo e cole no app do banco (Pix copia e cola):\n\n").Append(codigoPix).Append("\n\n");
+        texto.Append("Se já pagou, pode desconsiderar esta mensagem. Obrigado! ⚽");
+        return texto.ToString();
     }
 
     /// <summary>Configurações financeiras da escola (recebimento Pix e política de bloqueio por atraso) —

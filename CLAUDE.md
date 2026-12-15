@@ -460,6 +460,10 @@ Em **Configurações → Financeiro**, seção recolhível **"Formas de pagament
 - **Testado**: `FormasPagamentoHttpTests` (Pix desligado bloqueia o código, formas refletem a config, histórico, não deixa desligar tudo, Responsável lê as formas mas não a configuração) e no navegador (as três combinações no portal e na lista da equipe; a configuração de dev voltou para "só Pix" depois).
 - **Fora do escopo**: integração real de boleto, cartão de crédito online, e regras por turma/aluno (as formas valem pra escola toda).
 
+### Cobrar no WhatsApp (desde 2026-12-15)
+
+Ideia tirada do concorrente Controle de Bola. Em **Financeiro → Mensalidades**, cada cobrança **atrasada** (em aberto, vencida) tem o botão **"Cobrar no WhatsApp"** (Financeiro e Secretaria, grupo `Balcao`). `POST /api/financeiro/cobrancas/{id}/cobrar-whatsapp` escolhe o responsável **financeiro primeiro** que tenha celular válido (DDD + 8 ou 9 dígitos; `+55` é aceito), monta a mensagem (primeiro nome do responsável, nome do clube, descrição, vencimento, dias de atraso, **valor atualizado** com multa/juros e, com o Pix ativo, o **Pix copia e cola** — o mesmo de `GerarCodigoPixAsync`, que usa o Asaas quando conectado) e devolve o link `wa.me`. **O sistema não envia nada sozinho**: a tela abre o WhatsApp numa aba nova (aberta já no clique, senão o navegador bloqueia como pop-up) e a pessoa confere e envia. Grava no histórico da cobrança `Cobrança pelo WhatsApp aberta para Fulano`. Sem responsável com celular → 400 orientando a cadastrar na Matrícula; cobrança paga/cancelada → 400. Testado em `CobrancaWhatsAppHttpTests` e no navegador (erro sem celular; o link e a mensagem conferidos pela API). **Fora do escopo**: envio automático/em massa, escolher para qual responsável mandar, editar o texto padrão por clube.
+
 ### Mensalidades em lote, desconto, multa e juros (desde 2026-10-05)
 
 Antes cada cobrança era lançada à mão, aluno por aluno. Agora **Financeiro → Mensalidades → 📅 Gerar mensalidades** cria o mês inteiro de uma vez.

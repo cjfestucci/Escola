@@ -311,6 +311,17 @@
                   {{ cobranca.paga ? 'Marcar pendente' : 'Marcar paga' }}
                 </button>
               }
+              @if (!cobranca.paga && cobranca.vencimento < hojeIso()) {
+                <button
+                  type="button"
+                  class="botao-texto botao-whatsapp"
+                  [disabled]="cobrandoWhatsAppId() === cobranca.id"
+                  (click)="cobrarWhatsApp(cobranca)"
+                  title="Abre o WhatsApp do responsável com a mensagem de cobrança pronta"
+                >
+                  {{ cobrandoWhatsAppId() === cobranca.id ? 'Abrindo…' : 'Cobrar no WhatsApp' }}
+                </button>
+              }
               @if (!cobranca.paga && formas()?.pix) {
                 <button type="button" class="botao-icone" (click)="abrirPix(cobranca)" aria-label="Ver código Pix" title="Ver código Pix">💠</button>
               }
