@@ -86,6 +86,13 @@ Obs.: o `calendario.md` vai até 11/12 e a semana de 07/12 já tem rascunhos e a
 
 ---
 
+## Revisão de 15/12/2026 (Claude, a pedido do Cleber)
+
+- **Textos** de quarta (identidade) e sexta (ajuda) conferidos contra o `CLAUDE.md`: corretos, mantidos.
+- **Identidade (qua 16/12):** usava o mesmo print 3 vezes, e o clube Demonstração estava **sem logo** (o slide da logo mostrava "Sem logo"). O Demonstração FC local ganhou um **escudo fictício "DFC"** (genérico, não imita clube real) e, só durante as capturas, a **cor vermelha**; depois a cor voltou ao padrão. Prints novos em `telas/`: `menu-logo` (capa: menu com a logo e a cor do clube), `config-geral-vermelho` (slides 3 e 6), `config-logo` (4), `config-cor` (5) e `config-historico` (7, o histórico com "Cor principal alterado" e "Logo da empresa alterada").
+- **Ajuda (sex 18/12):** ganhou celular com o print `ajuda-guias`, enquadrado no guia "7. Fazer a chamada do treino". **De propósito, sem o índice dos guias**: o item 5 se chama "Configurar o recebimento por Pix (e a baixa automática)", e a baixa automática não vai para o Instagram antes do teste real com o 1º clube.
+- Artes regeradas com o modelo atual (prints em celular e o CTA novo).
+
 ## Pendências para o Cleber confirmar
 1. **Prints que faltam (opcionais):** (a) a seção **Cor principal** de Configurações → Geral, com as amostras (slide 5 de identidade, hoje só texto); (b) o **menu com uma logo de clube** (desktop ou celular com o menu aberto), que provaria o slide 4 melhor que a tela de configuração; (c) a tela **Ajuda → Guias de uso** para o post de sexta (hoje só texto); (d) o **filtro "Atestado"** aberto na lista de atletas para o slide 5 da temporada. Tirar do Demonstração FC, pôr em `telas/`, acrescentar `img:` no slide em `decks.js` e rodar `bash exportar.sh <chave>`.
 2. **Slide 3 da temporada** usa o print do histórico do atleta (`matricula-historico.png`, mostra "CRIADO" e o botão "Desativar"), não um atleta desativado. Se preferir, troque por um print do filtro "Inativos".

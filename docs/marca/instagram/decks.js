@@ -145,14 +145,14 @@ CTA
 {t:'claro',h:'5. Janeiro <em>com prévia</em>',p:'Escolha o mês, confira quem recebe cobrança, quem é isento e quem já tem, e gere tudo de uma vez.',n:'Gerar de novo não duplica a mensalidade de ninguém.',img:'mensalidades-previa.png',foco:380},
 CTA],
 '20261216-identidade':[
-{t:'capa',tag:'Identidade do clube',h:'O sistema com <em>a cara do seu clube</em>',p:'Nome, logo e cor do clube para a equipe e para as famílias.',img:'configuracao-geral.png'},
+{t:'capa',tag:'Identidade do clube',h:'O sistema com <em>a cara do seu clube</em>',p:'Nome, logo e cor do clube para a equipe e para as famílias.',img:'menu-logo.png'},
 {h:'Sistema genérico, <em>clube sem rosto</em>',p:'O pai entra no portal e não reconhece o clube. A equipe trabalha numa tela que podia ser de qualquer lugar.'},
-{t:'claro',h:'O nome do clube <em>em todo lugar</em>',p:'No topo do menu, nos e-mails e no termo de matrícula que a família aceita.',img:'configuracao-geral.png',foco:180},
-{h:'Sua <em>logo</em> no menu',p:'Ao lado do nome do clube, para a equipe e no Portal da Família. PNG, JPEG ou WEBP, até 2 MB.',img:'configuracao-geral.png',foco:420},
-{t:'claro',h:'A <em>cor</em> do clube nos botões e no menu',p:'Escolha uma das cores sugeridas ou digite a do clube. A prévia aparece antes de salvar.',n:'Cor clara demais é recusada: o texto branco precisa continuar legível.'},
-{h:'Fuso certo, <em>dia certo</em>',p:'O fuso define quando o dia vira: o "hoje" da chamada e quando a mensalidade passa a contar como atrasada.'},
-{t:'claro',h:'Mudou? <em>Fica no histórico</em>',p:'Nome, logo e fuso ficam com o administrador do clube; a cor, também com a coordenação. Cada mudança é registrada com quem fez.'},
+{t:'claro',h:'O nome do clube <em>em todo lugar</em>',p:'No topo do menu, nos e-mails e no termo de matrícula que a família aceita.',img:'config-geral-vermelho.png',foco:120},
+{h:'Sua <em>logo</em> no menu',p:'Ao lado do nome do clube, para a equipe e no Portal da Família. PNG, JPEG ou WEBP, até 2 MB.',img:'config-logo.png',foco:380},
+{t:'claro',h:'A <em>cor</em> do clube nos botões e no menu',p:'Escolha uma das cores sugeridas ou digite a do clube. A prévia aparece antes de salvar.',n:'Cor clara demais é recusada: o texto branco precisa continuar legível.',img:'config-cor.png',foco:470},
+{h:'Fuso certo, <em>dia certo</em>',p:'O fuso define quando o dia vira: o "hoje" da chamada e quando a mensalidade passa a contar como atrasada.',img:'config-geral-vermelho.png',foco:330},
+{t:'claro',h:'Mudou? <em>Fica no histórico</em>',p:'Nome, logo e fuso ficam com o administrador do clube; a cor, também com a coordenação. Cada mudança é registrada com quem fez.',img:'config-historico.png'},
 CTA],
 '20261218-ajuda':[
-{t:'capa',tag:'Dica rápida',h:'Dúvida no sistema? <em>O guia está lá dentro</em>',list:['Menu Ajuda, Guias de uso','Busque pela tarefa: Pix, chamada, jogos…','Não achou? Fale conosco pelo próprio sistema'],passo:true}
+{t:'capa',tag:'Dica rápida',h:'Dúvida no sistema? <em>O guia está lá dentro</em>',list:['Menu Ajuda, Guias de uso','Busque pela tarefa: Pix, chamada, jogos…','Não achou? Fale conosco pelo próprio sistema'],passo:true,img:'ajuda-guias.png',foco:120}
 ]};
