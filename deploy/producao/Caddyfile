@@ -37,6 +37,28 @@ app.gestortatico.com.br {
 	header X-Robots-Tag "noindex, nofollow"
 	encode zstd gzip
 	reverse_proxy app:80
+	# Log de acessos (desde 21/12/2026, depois dos cadastros de teste de segurança): um JSON por requisição, com IP, rota, status e
+	# navegador, guardado 6 meses (Marco Civil). Fica no volume caddy_data (/data/logs). Nada de segredo no arquivo: os cabeçalhos
+	# de login/sessão saem e os parâmetros token (convite/redefinir senha) e sig/exp (links assinados de fotos) são mascarados.
+	# Só o app: o site não grava log de visitante (a Política de Privacidade só cita o Cloudflare Web Analytics).
+	log {
+		output file /data/logs/app-acessos.log {
+			roll_size 50MiB
+			roll_keep 20
+			roll_keep_for 4320h
+		}
+		format filter {
+			fields {
+				request>headers>Authorization delete
+				request>headers>Cookie delete
+				resp_headers>Set-Cookie delete
+				request>uri query {
+					replace token OCULTO
+					replace sig OCULTO
+				}
+			}
+		}
+	}
 }
 
 # Site institucional (estático, pasta site/ do repositório).
