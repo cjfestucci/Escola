@@ -36,7 +36,7 @@ public class CaptchaCadastroHttpTests(ApiFactory api) : IClassFixture<ApiFactory
 
     private static object Cadastro(string? token) => new
     {
-        nomeClube = "Clube do Captcha", cpfCnpj = "11222333000181", cidade = "Campinas", atletas = 15,
+        nomeClube = "Clube do Captcha", cpfCnpj = DocumentoTeste.CnpjNovo(), cidade = "Campinas", atletas = 15,
         nomeAdmin = "Dono", email = $"captcha.{Guid.NewGuid():N}@clube.test", celular = "(19) 99999-8888", aceiteTermos = true,
         tokenCaptcha = token
     };

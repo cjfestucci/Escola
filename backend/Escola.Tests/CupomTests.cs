@@ -83,7 +83,7 @@ public class CupomMesesGratisHttpTests(ApiFactory api) : IClassFixture<ApiFactor
         var email = $"piloto.{Guid.NewGuid():N}@clube.test";
         var resposta = await anonimo.PostAsJsonAsync("/api/assinaturas", new
         {
-            nomeClube = "Clube Piloto", cpfCnpj = "11222333000181", cidade = "Campinas", atletas = 100,
+            nomeClube = "Clube Piloto", cpfCnpj = DocumentoTeste.CnpjNovo(), cidade = "Campinas", atletas = 100,
             nomeAdmin = "Dono", email, celular = "(19) 99999-8888", aceiteTermos = true, cupom = "piloto"
         });
         resposta.EnsureSuccessStatusCode();
@@ -112,7 +112,7 @@ public class CupomHttpTests(ApiFactory api) : IClassFixture<ApiFactory>
 
     private static object Cadastro(string email, string? cupom) => new
     {
-        nomeClube = "Clube Do Cupom", cpfCnpj = "11222333000181", cidade = "Campinas", atletas = 100,
+        nomeClube = "Clube Do Cupom", cpfCnpj = DocumentoTeste.CnpjNovo(), cidade = "Campinas", atletas = 100,
         nomeAdmin = "Dono", email, celular = "(19) 99999-8888", aceiteTermos = true, cupom
     };
 

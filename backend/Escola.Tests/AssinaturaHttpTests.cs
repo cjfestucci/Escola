@@ -17,11 +17,10 @@ namespace Escola.Tests;
 public partial class AssinaturaHttpTests(ApiFactory api) : IClassFixture<ApiFactory>
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
-    private const string Cnpj = "11222333000181";
-
-    private static object Cadastro(string email, string cpfCnpj = Cnpj, bool aceite = true) => new
+    
+    private static object Cadastro(string email, string? cpfCnpj = null, bool aceite = true) => new
     {
-        nomeClube = "Clube Teste Assinatura", cpfCnpj, cidade = "Campinas", atletas = 100,
+        nomeClube = "Clube Teste Assinatura", cpfCnpj = cpfCnpj ?? DocumentoTeste.CnpjNovo(), cidade = "Campinas", atletas = 100,
         nomeAdmin = "Maria Dona do Clube", email, celular = "(19) 99999-8888", aceiteTermos = aceite
     };
 
@@ -71,7 +70,8 @@ public partial class AssinaturaHttpTests(ApiFactory api) : IClassFixture<ApiFact
     public async Task CadastroCriaOClubeComAdminPorConviteEAssinaturaNoGatewayEOAdminEntra()
     {
         var email = $"dono.{Guid.NewGuid():N}@clube.test";
-        var resposta = await api.CreateClient().PostAsJsonAsync("/api/assinaturas", Cadastro(email));
+        var cnpj = DocumentoTeste.CnpjNovo();
+        var resposta = await api.CreateClient().PostAsJsonAsync("/api/assinaturas", Cadastro(email, cnpj));
         resposta.EnsureSuccessStatusCode();
         var cadastro = await resposta.Content.ReadFromJsonAsync<JsonElement>(Json);
         Assert.Equal("EmTeste", cadastro.GetProperty("situacao").GetString());
@@ -84,7 +84,7 @@ public partial class AssinaturaHttpTests(ApiFactory api) : IClassFixture<ApiFact
         {
             var assinatura = await db.Assinaturas.IgnoreQueryFilters().SingleAsync(a => a.EmailCobranca == email);
             clienteId = db.Entry(assinatura).Property<Guid>(EscolaDbContext.ColunaCliente).CurrentValue;
-            Assert.Equal(Cnpj, assinatura.CpfCnpj);
+            Assert.Equal(cnpj, assinatura.CpfCnpj);
             Assert.NotNull(assinatura.IdAssinaturaGateway);
             Assert.NotNull(assinatura.ConviteEnviadoEm);
             Assert.Equal(AssinaturaService.VersaoTermosUso, assinatura.TermosVersao);

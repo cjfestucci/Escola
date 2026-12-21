@@ -26,7 +26,7 @@ public partial class RetencaoDadosHttpTests(ApiFactory api) : IClassFixture<ApiF
         var http = api.CreateClient();
         (await http.PostAsJsonAsync("/api/assinaturas", new
         {
-            nomeClube = "Clube Que Vai Embora", cpfCnpj = "11222333000181", cidade = "Campinas", atletas = 10,
+            nomeClube = "Clube Que Vai Embora", cpfCnpj = DocumentoTeste.CnpjNovo(), cidade = "Campinas", atletas = 10,
             nomeAdmin = "Dona do Clube", email, celular = "(19) 99999-8888", aceiteTermos = true
         })).EnsureSuccessStatusCode();
         var token = TokenDoLink().Match(api.Email.Enviados.Last(e => e.Para == email).Corpo).Groups[1].Value;

@@ -14,7 +14,7 @@ public class AvisoNovoCadastroHttpTests(ApiFactory api) : IClassFixture<ApiFacto
 
         var resposta = await http.PostAsJsonAsync("/api/assinaturas", new
         {
-            nomeClube = "Clube <Aviso>", cpfCnpj = "11222333000181", cidade = "Campinas", atletas = 30,
+            nomeClube = "Clube <Aviso>", cpfCnpj = DocumentoTeste.CnpjNovo(), cidade = "Campinas", atletas = 30,
             nomeAdmin = "Dona do Clube", email, celular = "(19) 99999-8888", aceiteTermos = true
         });
         resposta.EnsureSuccessStatusCode();

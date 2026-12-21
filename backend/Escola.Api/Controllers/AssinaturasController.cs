@@ -12,6 +12,7 @@ using Escola.Infrastructure.Auth;
 using Escola.Infrastructure.Clientes;
 using Escola.Infrastructure.Data;
 using Escola.Infrastructure.Pagamentos;
+using Escola.Infrastructure.Seguranca;
 using Escola.Infrastructure.Tempo;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -132,6 +133,12 @@ public class AssinaturasController(
         if (!EmailValido(email)) return BadRequest("Informe um e-mail válido.");
         if (celular.Length is not (10 or 11)) return BadRequest("Informe o celular com DDD.");
         if (!request.AceiteTermos) return BadRequest("É preciso aceitar os Termos de Uso e a Política de Privacidade.");
+        // Desde 2026-12-21: e-mail temporário e CPF/CNPJ que já tem cadastro (em qualquer clube) não abrem um clube novo.
+        if (EmailDescartavel.EhDescartavel(email))
+            return BadRequest("Use um e-mail permanente, seu ou do clube: e-mails temporários não são aceitos. É por ele que chega o convite de acesso.");
+        if (await db.Assinaturas.IgnoreQueryFilters().AnyAsync(a => a.CpfCnpj == documento, ct))
+            return BadRequest("Já existe um cadastro no Gestor Tático com este CPF/CNPJ. Para entrar, use o e-mail do administrador na tela de login. "
+                + "Se precisar de ajuda, escreva para contato@gestortatico.com.br.");
 
         Cupom? cupom = null;
         if (!string.IsNullOrWhiteSpace(request.Cupom))

@@ -19,7 +19,7 @@ public class PlataformaClientesHttpTests(ApiFactory api) : IClassFixture<ApiFact
         var email = $"dono.{Guid.NewGuid():N}@clube.test";
         (await api.CreateClient().PostAsJsonAsync("/api/assinaturas", new
         {
-            nomeClube = "Clube Do Painel", cpfCnpj = "11222333000181", cidade = "Campinas", atletas = 20,
+            nomeClube = "Clube Do Painel", cpfCnpj = DocumentoTeste.CnpjNovo(), cidade = "Campinas", atletas = 20,
             nomeAdmin = "Dono", email, celular = "(19) 99999-8888", aceiteTermos = true
         })).EnsureSuccessStatusCode();
 
