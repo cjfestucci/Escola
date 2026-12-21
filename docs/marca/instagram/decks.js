@@ -155,4 +155,23 @@ CTA],
 CTA],
 '20261218-ajuda':[
 {t:'capa',tag:'Dica rápida',h:'Dúvida no sistema? <em>O guia está lá dentro</em>',list:['Menu Ajuda, Guias de uso','Busque pela tarefa: Pix, chamada, jogos…','Não achou? Fale conosco pelo próprio sistema'],passo:true,img:'ajuda-guias.png',foco:120}
+],
+'20261221-recibo':[
+{t:'capa',tag:'Recibo',h:'Pagou a mensalidade? <em>O recibo sai na hora</em>',p:'Em PDF, com a logo do clube, para a secretaria e para a família.',doc:'recibo-pdf.png'},
+{h:'Recibo no <em>bloco de papel</em>',p:'"Me manda um comprovante?" Lá vai a secretaria preencher à mão, assinar, fotografar e mandar pelo WhatsApp.'},
+{t:'claro',h:'Marcou como paga, <em>o recibo existe</em>',p:'Toda mensalidade paga ganha um recibo em PDF. Na lista de mensalidades, é um toque no ícone do recibo.',n:'O financeiro e a secretaria emitem o recibo de qualquer atleta.',img:'recibo-mensalidades.png'},
+{h:'O que vai <em>no recibo</em>',list:['Logo e nome do clube','Valor pago, também por extenso','Responsável, atleta e categoria','Referência e data do pagamento'],doc:'recibo-pdf.png'},
+{t:'claro',h:'A família baixa <em>sozinha</em>',p:'No Portal da Família, cada mensalidade paga tem o botão "Baixar recibo". Sem pedir para a secretaria.',n:'Cada responsável vê só os recibos dos próprios filhos.',img:'recibo-portal.png',foco:150},
+{h:'No celular, <em>já compartilha</em>',p:'O recibo abre o menu de compartilhar do celular: WhatsApp, e-mail ou Drive. No computador, é só baixar.',img:'recibo-compartilhar.png',foco:700},
+CTA],
+'20261223-cobrar':[
+{t:'capa',tag:'Mensalidade atrasada',h:'Cobrar no WhatsApp com a <em>mensagem pronta</em>',p:'Um botão abre a conversa com o texto da cobrança e o Pix. Você confere e envia.',doc:'cobrar-mensagem.png'},
+{h:'Cobrar é a <em>parte chata</em>',p:'Achar o número do responsável, calcular o atraso, copiar o Pix, escolher as palavras. Uma família por vez.'},
+{t:'claro',h:'Um botão na <em>cobrança atrasada</em>',p:'Em Mensalidades, toda cobrança vencida e em aberto tem o botão "Cobrar no WhatsApp".',n:'Para o financeiro e a secretaria do clube.',img:'cobrar-lista.png',foco:560},
+{h:'A mensagem <em>já vem escrita</em>',list:['Nome do responsável e do clube','Mensalidade, vencimento e dias de atraso','Valor atualizado, com multa e juros se houver','Pix copia e cola, se o clube recebe por Pix'],doc:'cobrar-mensagem.png'},
+{t:'claro',h:'Para o <em>responsável financeiro</em>',p:'O sistema procura primeiro o responsável financeiro do atleta com celular cadastrado. Sem nenhum celular, avisa para completar a matrícula.'},
+{h:'Quem envia <em>é você</em>',p:'O WhatsApp abre com o texto pronto: você confere, ajusta se quiser e envia. Nada sai sozinho.',n:'Cada cobrança aberta no WhatsApp fica no histórico da mensalidade.',img:'cobrar-historico.png',foco:300},
+CTA],
+'20261225-natal':[
+{t:'capa',tag:'Boas festas',h:'Feliz Natal a quem faz a <em>base</em> acontecer',p:'Treinadores, coordenação, secretaria e famílias que estão com a escolinha o ano inteiro. Boas festas e até 2027!'}
 ]};

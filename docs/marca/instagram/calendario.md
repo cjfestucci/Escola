@@ -1,4 +1,4 @@
-# Instagram @gestortaticooficial: calendário (23/10 a 18/12/2026)
+# Instagram @gestortaticooficial: calendário (23/10 a 25/12/2026)
 
 Ritmo: **3 posts por semana (seg, qua, sex)** + stories quando der. Melhor horário para começar: 12h ou 19h (testar e ajustar pelas estatísticas da conta profissional).
 
@@ -33,8 +33,11 @@ Desde 25/11/2026 os slides que mostram um recurso levam um print real do app num
 | Qua 09/12 | **Carrossel** | Senha e mais uma etapa para entrar (verificação em duas etapas; arte `png/20261209-seguranca-*.png`) |
 | ~~Sex 11/12~~ | Post único | Pergunta ao público: qual a maior dor da escolinha: **publicado** (arte `png/20261211-pergunta-1.png`, a que ficou sem data em 27/11) + enquete nos stories |
 | ~~Seg 14/12~~ | **Carrossel** | Feche 2026 e deixe 2027 pronto: **publicado** (checklist de virada de temporada; rascunho em `semanas/2026-12-14/rascunhos.md`, arte `png/20261214-temporada-*.png`, revisado em 14/12 com prints em 7 dos 8 slides) |
-| Qua 16/12 | **Carrossel** | O sistema com a cara do seu clube (nome, logo, cor e fuso; arte `png/20261216-identidade-*.png`, revisada em 15/12 com prints em celular) |
+| ~~Qui 17/12~~ (era qua 16/12) | **Carrossel** | O sistema com a cara do seu clube (nome, logo, cor e fuso; arte `png/20261216-identidade-*.png`, revisada em 15/12 com prints em celular) |
 | Sex 18/12 | Post único | Dúvida no sistema? O guia está lá dentro (menu Ajuda; arte `png/20261218-ajuda-1.png`, com print do guia de chamada) |
+| ~~Seg 21/12~~ | **Carrossel** | Pagou a mensalidade? O recibo sai na hora (recibo em PDF; arte `png/20261221-recibo-*.png`) |
+| Qua 23/12 | **Carrossel** | Cobrar no WhatsApp com a mensagem pronta (arte `png/20261223-cobrar-*.png`) |
+| Sex 25/12 | Post único | Feliz Natal a quem faz a base acontecer (arte `png/20261225-natal-1.png`) |
 
 ## Sex 23/10: apresentação (publicado)
 

@@ -63,6 +63,10 @@ li::before{content:"";position:absolute;left:0;top:14px;width:30px;height:30px;b
 .duplo .c2{left:560px;top:760px;transform:rotate(6deg)}
 .com-imagem.duplo .c1{top:710px}
 .com-imagem.duplo .c2{top:640px}
+/* doc: documento (ex.: recibo em PDF) como uma folha de papel, sem moldura de celular */
+.folha{flex:none;align-self:center;margin-top:60px;width:900px;border-radius:18px;overflow:hidden;background:#fff;transform:rotate(-2deg);box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.claro .folha{box-shadow:0 30px 70px rgba(14,42,58,.3),0 0 0 2px #d8e0e6}
+.folha img{display:block;width:100%}
 </style>
 <body><div id="app"></div>
 <script src="decks.js"></script>
@@ -70,18 +74,19 @@ li::before{content:"";position:absolute;left:0;top:14px;width:30px;height:30px;b
 const LOGO='../simbolo-fundo-escuro.svg';
 const [,deck,idx]=((location.hash.slice(1)||'').match(/^(.*?)(?:-(\d+))?$/));
 function slide(s,i,n){
- const cls=['slide']; if(s.t==='claro')cls.push('claro'); if(s.t==='verde')cls.push('verde'); if(s.t==='cta')cls.push('cta','duplo'); if(s.img)cls.push('com-imagem'); if(s.imgs&&s.t!=='cta')cls.push('com-imagem','duplo');
+ const cls=['slide']; if(s.t==='claro')cls.push('claro'); if(s.t==='verde')cls.push('verde'); if(s.t==='cta')cls.push('cta','duplo'); if(s.img||s.doc)cls.push('com-imagem'); if(s.imgs&&s.t!=='cta')cls.push('com-imagem','duplo');
  const fone=(arq,c)=>`<div class="celular ${c}"><div class="tela"><div class="status"><span>9:41</span><span>●●● 5G ▮</span></div><img src="telas/${arq}" alt=""></div></div>`;
  const dupla=s.imgs?s.imgs.map((a,k)=>fone(a,'c'+(k+1))).join(''):'';
  // img: arquivo em telas/ (print do app, 1170 px de largura); foco: quantos px subir a tela para mostrar um trecho mais abaixo
  const celular=s.img?`<div class="celular"><div class="tela"><div class="status"><span>9:41</span><span>●●● 5G ▮</span></div><img src="telas/${s.img}" style="margin-top:-${s.foco||0}px" alt=""></div></div>`:'';
+ const folha=s.doc?`<div class="folha"><img src="telas/${s.doc}" alt=""></div>`:'';
  const list=s.list?`<ul class="${s.passo?'passo':''}">${s.list.map(x=>`<li>${x}</li>`).join('')}</ul>`:'';
  return `<section class="${cls.join(' ')}">
  <div class="topo"><span><img src="${LOGO}" alt="">Gestor Tático</span><span class="num">${n>1?`${i+1}/${n}`:''}</span></div>
  ${s.tag?`<span class="tag">${s.tag}</span>`:''}
  ${s.t==='capa'?`<h1>${s.h}</h1>`:`<h2>${s.h}</h2>`}
  ${s.p?`<p>${s.p}</p>`:''}${list}${s.n?`<p class="nota">${s.n}</p>`:''}
- ${s.b?`<div class="botao">${s.b}</div>`:''}${celular}${dupla}
+ ${s.b?`<div class="botao">${s.b}</div>`:''}${celular}${folha}${dupla}
  <div class="rodape"><span>@gestortaticooficial</span>${i<n-1?'<span>Arraste →</span>':''}</div></section>`;}
 let html='';
 for(const [k,v] of Object.entries(decks)){ if(deck&&k!==deck)continue;
