@@ -27,8 +27,8 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
         authService.sair();
         router.navigateByUrl('/entrar');
       }
-      // 402: a assinatura do clube está pendente — o Admin só alcança a tela da assinatura (a API barra o resto).
-      if (erro.status === 402 && paraApi && !router.url.startsWith('/configuracoes/assinatura')) {
+      // 402: a assinatura do clube está pendente — o Admin só alcança a tela da assinatura (a API barra o resto) e a Minha conta.
+      if (erro.status === 402 && paraApi && !router.url.startsWith('/configuracoes/assinatura') && !router.url.startsWith('/minha-conta')) {
         router.navigateByUrl('/configuracoes/assinatura');
       }
       return throwError(() => erro);

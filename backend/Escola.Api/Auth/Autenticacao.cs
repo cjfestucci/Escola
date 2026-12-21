@@ -60,12 +60,14 @@ public static class Autenticacao
         await db.Assinaturas.Select(a => (SituacaoAssinatura?)a.Situacao).FirstOrDefaultAsync() is { } situacao
         && SituacaoAssinaturaCalculo.Bloqueia(situacao);
 
-    /// <summary>O que o Admin ainda pode chamar com a assinatura bloqueada: a própria assinatura, o login e a configuração pública.</summary>
+    /// <summary>O que o Admin ainda pode chamar com a assinatura bloqueada: a própria assinatura, o login, a configuração pública e (desde
+    /// 2026-12-21) a Minha conta — segurança da conta (verificação em duas etapas) tem que funcionar sempre, pague o clube ou não.</summary>
     public static bool LiberadoComAssinaturaBloqueada(HttpRequest requisicao)
     {
         var caminho = requisicao.Path;
         return caminho.StartsWithSegments("/api/assinaturas")
             || caminho.StartsWithSegments("/api/auth")
+            || caminho.StartsWithSegments("/api/minha-conta")
             || (HttpMethods.IsGet(requisicao.Method) && caminho.Equals("/api/configuracao/escola", StringComparison.OrdinalIgnoreCase));
     }
 }

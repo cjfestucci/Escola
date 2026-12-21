@@ -143,6 +143,7 @@ public partial class AssinaturaHttpTests(ApiFactory api) : IClassFixture<ApiFact
         // Suspensa: o Admin só alcança a assinatura (402 no resto); a equipe nem entra.
         Assert.Equal(HttpStatusCode.PaymentRequired, (await admin.GetAsync("/api/turmas")).StatusCode);
         Assert.Equal(HttpStatusCode.OK, (await admin.GetAsync("/api/assinaturas/minha")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await admin.GetAsync("/api/minha-conta/dois-fatores")).StatusCode); // segurança da conta sempre liberada
         string coordenador;
         using (var db = api.Contexto(clienteId)) coordenador = (await db.Usuarios.SingleAsync(u => u.Papel == PapelUsuario.Coordenador)).Email;
         Assert.Equal(HttpStatusCode.Unauthorized, (await api.EntrarAsync(api.CreateClient(), coordenador, "Senha-de-Teste-1")).StatusCode);
